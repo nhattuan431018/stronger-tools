@@ -20,13 +20,13 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
-     "ban": "1.0.10",
+     "ban": "1.0.11",
      "ngay": "2026-12-26",
-     "co": 198515453,
+     "co": 198536649,
      "moi": [
-      "Có nút quay lại ở mọi màn.",
-      "Cài, tạm dừng, tải tiếp từng phần ngay trong Cài đặt.",
-      "Tải cùng lúc được tới 6 video."
+      "Chụp comment tìm kỹ hơn: xem cả câu trả lời và thứ tự Mới nhất.",
+      "Dán link comment để chụp thẳng.",
+      "Doc chép sai đầu câu vẫn nhận ra comment."
      ]
     }
    ]
