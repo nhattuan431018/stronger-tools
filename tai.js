@@ -4,7 +4,8 @@
   const m = document.querySelector('.mo-web'); let hong = false;
   addEventListener('click', (e) => { if (e.target.closest('[data-tai]')) location.reload(); });
   addEventListener('error', (e) => {
-    if (!e.target || e.target.tagName !== 'SCRIPT' || !m.isConnected) return; hong = true; m.classList.add('hong');
+    if (!m.isConnected || !((e.target && e.target.tagName === 'SCRIPT') || (e.filename || '').startsWith(location.origin))) return; // thiếu file, hoặc file lệch bộ
+    hong = true; m.classList.add('hong');
     m.querySelector('.cham b').textContent = 'Chưa tải được trang.'; m.querySelector('.cham span').textContent = 'Kiểm tra mạng rồi bấm tải lại.';
   }, true);
   addEventListener('online', () => { if (hong) location.reload(); });
