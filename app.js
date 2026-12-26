@@ -1,5 +1,5 @@
 import { md, esc, khungVideo, youtube, anhOk } from './md.js';
-import { kho, moKho, Cam } from './kho.js';
+import { kho, moKho, Cam, hienTk } from './kho.js';
 import { quantri, suKienQt } from './quantri.js';
 import { chuyen, hienDan, phao } from './dong.js';
 
@@ -58,18 +58,23 @@ export async function layBai(id) {
   return d || S.baiGoc[id] || { noibo: false, video: '', than: '', kiem: [] };
 }
 const GG = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>';
-function dangNhap() {
-  const nb = moiBai().filter((b) => b.noibo), nut = kho.thu
-    ? `<p class="mut">Bản chạy thử trên máy. Chọn một vai để xem web thay đổi thế nào.</p><div class="vai-thu">${[['cho', 'Chờ duyệt'], ['hoc', 'Người học'], ['sua', 'Người soạn'], ['quantri', 'Quản trị']].map(([v, t]) => `<button class="nut vien" data-a="vaothu" data-v="${v}">${t}</button>`).join('')}</div>`
-    : `<button class="nut-gg" data-a="vao">${GG}<span>Tiếp tục với Google</span></button><p class="mut nho">Lần đầu vào, quản trị sẽ duyệt tài khoản rồi bạn mới xem được bài nội bộ.</p>`;
-  return ['Đăng nhập', `<section class="vao"><div class="vao-form"><div><h1>Vào học tiếp nào</h1><p class="phu">Đăng nhập để mở bài nội bộ và lưu bài đã học trên mọi máy.</p>${nut}<p class="vao-cuoi">Chỉ cần tải tool? <a href="#/cong-cu">Không phải đăng nhập</a></p></div></div>
+const oNhap = (ten, k, kieu, ac, them = '') => `<label class="o"><span>${ten}</span>${kieu === 'password' ? `<span class="o-mk"><input name="${k}" type="password" autocomplete="${ac}" required ${them}><button type="button" data-a="hienmk" aria-label="Hiện mật khẩu">Hiện</button></span>` : `<input name="${k}" type="${kieu}" autocomplete="${ac}" required ${them}>`}</label>`;
+const LOIVAO = '<p class="loi loi-vao" role="alert" hidden></p>';
+function dangNhap(kieu) {
+  const nb = moiBai().filter((b) => b.noibo), gg = kho.thu
+    ? `<div class="vai-thu">${[['cho', 'Chờ duyệt'], ['hoc', 'Người học'], ['sua', 'Người soạn'], ['quantri', 'Quản trị']].map(([v, t]) => `<button type="button" class="nut vien" data-a="vaothu" data-v="${v}">${t}</button>`).join('')}</div>`
+    : `<button type="button" class="nut-gg" data-a="vao">${GG}<span>Tiếp tục với Google</span></button>`, hoac = `<p class="hoac"><span>${kho.thu ? 'hoặc thử nhanh một vai' : 'hoặc'}</span></p>${gg}`;
+  const [ten, h1, phu, form] = kieu === 'tao' ? ['Tạo tài khoản', 'Tạo tài khoản', 'Tạo xong, quản trị duyệt là bạn xem được bài nội bộ.', `<form data-dn="tao">${oNhap('Tên của bạn', 'ten', 'text', 'name', 'maxlength="60"')}${oNhap('Email', 'tk', 'email', 'username')}${oNhap('Mật khẩu, ít nhất 8 ký tự', 'mk', 'password', 'new-password', 'minlength="8"')}${LOIVAO}<button class="nut rong"><span>Tạo tài khoản</span></button></form>${hoac}<p class="vao-cuoi">Đã có tài khoản? <a href="#/tai-khoan">Đăng nhập</a></p>`]
+    : kieu === 'quen' ? ['Quên mật khẩu', 'Đặt lại mật khẩu', 'Nhập email đã đăng ký, bạn sẽ nhận được link đặt mật khẩu mới.', `<form data-dn="quen">${oNhap('Email', 'tk', 'email', 'username')}${LOIVAO}<button class="nut rong"><span>Gửi link</span></button></form><p class="mut nho">Tài khoản do quản trị cấp, chỉ có tên mà không có email, thì nhắn quản trị cấp lại.</p><p class="vao-cuoi"><a href="#/tai-khoan">Quay lại đăng nhập</a></p>`]
+    : ['Đăng nhập', 'Vào học tiếp nào', 'Đăng nhập để mở bài nội bộ và lưu bài đã học trên mọi máy.', `<form data-dn="vao">${oNhap('Tài khoản hoặc email', 'tk', 'text', 'username', 'autocapitalize="none" spellcheck="false"')}${oNhap('Mật khẩu', 'mk', 'password', 'current-password')}${LOIVAO}<button class="nut rong"><span>Đăng nhập</span></button><p class="quen"><a href="#/tai-khoan/quen">Quên mật khẩu?</a></p></form>${hoac}<p class="vao-cuoi">Chưa có tài khoản? <a href="#/tai-khoan/tao">Tạo tài khoản</a></p>`];
+  return [ten, `<section class="vao"><div class="vao-form"><div><h1>${h1}</h1><p class="phu">${phu}</p>${form}</div></div>
     <div class="vao-hinh"><div class="tu-bai"><div class="tu-dau"><b>${esc(S.site.ten)}</b><span>${nb.length} bài đang khóa</span></div><ul>${nb.slice(0, 5).map((b) => `<li>${ic('khoa')}<div><b>${esc(b.ten)}</b><span>${esc(b.vai.ten)}</span></div></li>`).join('')}</ul></div></div></section>`];
 }
 function taiKhoan() {
   const t = S.toi, tv = laTv(), bs = moiBai(), x = bs.filter((b) => xongBai(b.id)).length, ke = bs.find((b) => !xongBai(b.id)), chuCai = (t.ten || '?').trim().split(/\s+/).pop()[0].toUpperCase();
   const than = tv ? `<div class="dau-muc"><h2>Bài đã học</h2><span class="mut">${x} trên ${bs.length} bài</span></div><div class="td-ds">${S.site.vaitro.filter((v) => v.bai.length).map((v) => { const n = v.bai.filter((b) => xongBai(b.id)).length; return `<div class="td"><div><b>${esc(v.ten)}</b><span class="mut">${n} / ${v.bai.length}</span></div><div class="td-thanh" role="progressbar" aria-label="${esc(v.ten)}" aria-valuemin="0" aria-valuemax="${v.bai.length}" aria-valuenow="${n}"><i style="width:${n / v.bai.length * 100}%"></i></div></div>`; }).join('')}</div>${ke ? `<a class="ke" href="#/bai/${ke.id}"><span>${x ? 'Học tiếp' : 'Bắt đầu với'}</span><b>${esc(ke.ten)}</b>${ic('phai')}</a>` : '<p style="margin-top:24px"><b>Xong hết các bài rồi.</b></p>'}`
-    : `<h2>Còn một bước nữa</h2><ol class="buoc"><li class="roi">${ic('ok')}<div><b>Đăng nhập</b><span>Xong</span></div></li><li class="dang"><i></i><div><b>Chờ quản trị duyệt</b><span>Nhắn quản trị là bạn đã đăng nhập bằng ${esc(t.email)}</span></div></li><li><i></i><div><b>Xem bài nội bộ</b><span>Duyệt xong thì tải lại trang này</span></div></li></ol><p style="margin-top:20px">Trong lúc chờ, bạn học được ngay các bài công khai.</p>${lk('Mở phần đào tạo', '#/dao-tao')}`;
-  return ['Tài khoản', `<section class="bang v gon"><div class="ho-so"><span class="chu-cai" aria-hidden="true">${esc(chuCai)}</span><div><h1>${esc(t.ten)}</h1><p>${esc(t.email)}</p></div><div class="hang">${laSoan() ? '<a class="nut" href="#/quan-tri">Vào quản trị</a>' : ''}<button class="nut vien" data-a="ra">Đăng xuất</button></div></div></section><section class="bang"><div style="max-width:820px">${t.loi ? `<p class="loi" style="margin-bottom:20px">${esc(t.loi)}</p>` : ''}${than}${tv ? `<p class="mut" style="margin-top:28px">Vai của bạn: ${{ hoc: 'người học, xem được mọi bài nội bộ', sua: 'người soạn, sửa được nội dung web', quantri: 'quản trị, có toàn quyền' }[t.vai]}.</p>` : ''}</div></section>`];
+    : `<h2>Còn một bước nữa</h2><ol class="buoc"><li class="roi">${ic('ok')}<div><b>Đăng nhập</b><span>Xong</span></div></li><li class="dang"><i></i><div><b>Chờ quản trị duyệt</b><span>Nhắn quản trị là bạn đã đăng nhập bằng ${esc(hienTk(t.email))}</span></div></li><li><i></i><div><b>Xem bài nội bộ</b><span>Duyệt xong thì tải lại trang này</span></div></li></ol><p style="margin-top:20px">Trong lúc chờ, bạn học được ngay các bài công khai.</p>${lk('Mở phần đào tạo', '#/dao-tao')}`;
+  return ['Tài khoản', `<section class="bang v gon"><div class="ho-so"><span class="chu-cai" aria-hidden="true">${esc(chuCai)}</span><div><h1>${esc(t.ten)}</h1><p>${esc(hienTk(t.email))}</p></div><div class="hang">${laSoan() ? '<a class="nut" href="#/quan-tri">Vào quản trị</a>' : ''}<button class="nut vien" data-a="ra">Đăng xuất</button></div></div></section><section class="bang"><div style="max-width:820px">${t.loi ? `<p class="loi" style="margin-bottom:20px">${esc(t.loi)}</p>` : ''}${than}${tv ? `<p class="mut" style="margin-top:28px">Vai của bạn: ${{ hoc: 'người học, xem được mọi bài nội bộ', sua: 'người soạn, sửa được nội dung web', quantri: 'quản trị, có toàn quyền' }[t.vai]}.</p>` : ''}${t.mk ? `<details class="doi-mk"><summary>Đổi mật khẩu</summary><form data-dn="doi"><input type="text" autocomplete="username" value="${esc(hienTk(t.email))}" hidden>${oNhap('Mật khẩu đang dùng', 'cu', 'password', 'current-password')}${oNhap('Mật khẩu mới, ít nhất 8 ký tự', 'mk', 'password', 'new-password', 'minlength="8"')}${LOIVAO}<button class="nut"><span>Đổi mật khẩu</span></button></form></details>` : ''}</div></section>`];
 }
 const TRANG = {
   '': () => ['', `<section class="bang v hai" style="padding-block:56px 72px"><div><h1>${esc(S.site.tieude)}</h1><p class="phu">${esc(S.site.phu)}</p><div class="hang" style="margin-top:28px"><a class="nut" href="#/cong-cu">Xem công cụ</a><a class="nut vien" href="#/dao-tao">Người mới bắt đầu ở đây</a></div></div><div>${anhTool({ anh: S.site.anh, ten: S.site.ten })}</div></section>
@@ -102,7 +107,7 @@ const TRANG = {
   },
   moi: () => { const ds = S.site.tools.flatMap((t) => (S.ban[t.id] || t.du || []).map((b) => ({ t, b }))).sort((x, y) => new Date(y.b.ngay) - new Date(x.b.ngay)); return ['Có gì mới', `<section class="bang v gon"><h1 style="font-size:40px">Có gì mới</h1><p class="phu" style="margin-top:8px">Mọi thay đổi của các công cụ, bản mới nhất ở trên.</p></section><section class="bang gon">${ds.map(({ t, b }) => `<article class="phan" style="border-top:1px solid var(--line)"><div><h2 style="font-size:22px">${esc(t.ten)} ${esc(b.ban)}</h2><p class="mut">${ngay(b.ngay)}</p></div><div class="than">${moi(b)}${b.co ? `<p><a href="${esc(linkTai(t, b.ban))}">Tải bản này</a></p>` : ''}</div></article>`).join('')}</section>`]; },
   trang: async (id) => { const t = S.site.trang.find((x) => x.id === id); if (!t) return ['', trong('Không có trang này')]; if (t.noibo && !laTv()) return [t.ten, KHOA()]; let d; try { d = await layBai('trang-' + id); } catch (e) { return [t.ten, KHOA()]; } return [t.ten, `<section class="bang v gon"><div class="dau-muc" style="margin:0"><h1 style="font-size:40px">${esc(t.ten)}</h1>${suaNut('trang/' + id)}</div></section><section class="bang"><div class="than">${md(d.than) || '<p class="mut">Trang này chưa có nội dung.</p>'}</div></section>`]; },
-  'tai-khoan': () => !kho.co ? ['', trong('Phần đăng nhập chưa mở')] : S.toi ? taiKhoan() : dangNhap(),
+  'tai-khoan': (kieu) => !kho.co ? ['', trong('Phần đăng nhập chưa mở')] : S.toi ? taiKhoan() : dangNhap(kieu),
   'quan-tri': (a, b) => laSoan() ? quantri(a, b) : ['', trong(S.toi ? 'Tài khoản này không có quyền quản trị' : 'Đăng nhập để vào quản trị', '<a class="nut" href="#/tai-khoan">Tài khoản</a>')]
 };
 
@@ -130,7 +135,18 @@ async function napTd() { S.td = {}; try { S.td = JSON.parse(localStorage.getItem
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'mo-menu') { const m = $('#menu').classList.toggle('mo'); b.setAttribute('aria-expanded', m); return; }
+  if (b.dataset.a === 'hienmk') { const i = b.previousElementSibling, an = i.type === 'password'; i.type = an ? 'text' : 'password'; b.textContent = an ? 'Ẩn' : 'Hiện'; b.setAttribute('aria-label', an ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); return; }
   try { if (b.dataset.a === 'vao') { const s = b.querySelector('span'), c = s.textContent; b.disabled = true; s.textContent = 'Đang chờ Google'; try { await kho.vao(); } finally { b.disabled = false; s.textContent = c; } } else if (b.dataset.a === 'vaothu') kho.vaoThu(b.dataset.v); else if (b.dataset.a === 'ra') await kho.ra(); else if (b.dataset.a) await suKienQt(b); } catch (x) { b.disabled = false; bao(x.message, 1); }
+});
+document.addEventListener('submit', async (e) => {
+  const f = e.target, k = f.dataset.dn; if (!k) return; e.preventDefault();
+  const b = $('button.nut', f), s = $('span', b), c = s.textContent, l = $('.loi-vao', f), v = Object.fromEntries(new FormData(f)); l.hidden = true; b.disabled = true; s.textContent = 'Đợi chút';
+  try {
+    if (k === 'vao') await kho.vaoMk(v.tk, v.mk);
+    if (k === 'tao') { if (!v.ten.trim()) throw new Error('Tên đang trống.'); await kho.tao(v.ten.trim(), v.tk, v.mk); }
+    if (k === 'quen') { await kho.quen(v.tk); f.reset(); bao('Nếu email này có tài khoản, link đặt lại mật khẩu đã được gửi. Nhớ xem cả mục thư rác.'); }
+    if (k === 'doi') { await kho.doiMk(v.cu, v.mk); f.reset(); f.closest('details').open = false; bao('Đã đổi mật khẩu.'); }
+  } catch (x) { l.textContent = x.message; l.hidden = false; } finally { b.disabled = false; s.textContent = c; }
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'tim') tim(e.target.value); });
 document.addEventListener('change', async (e) => {

@@ -7,7 +7,7 @@ const hang = (h) => { const p = h.replace(/^#\//, '').split('/').filter(Boolean)
 // Đổi trang: trang mới trượt vào theo hướng của menu, hình công cụ bay từ danh sách sang trang chi tiết
 export async function chuyen(tu, den, thay) {
   if (!coDong() || !document.startViewTransition || document.hidden) return thay();
-  const a = tu.split('/')[1], cung = a === den.split('/')[1] && ['huong-dan', 'quan-tri'].includes(a);
+  const a = tu.split('/')[1], cung = a === den.split('/')[1] && ['huong-dan', 'quan-tri', 'tai-khoan'].includes(a);
   document.documentElement.dataset.huong = cung ? 'nhe' : hang(den) >= hang(tu) ? 'toi' : 'lui';
   const v = document.startViewTransition(thay); v.ready.catch(() => { }); v.finished.catch(() => { }); await v.updateCallbackDone;
 }

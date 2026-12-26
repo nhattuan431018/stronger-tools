@@ -1,7 +1,7 @@
 // Trang quản trị: sửa chữ, công cụ, hướng dẫn, bài học, thêm trang, duyệt thành viên
 import { S, $, ve, bao, hoi, layBai, doMau, moiBai, napAnh, ic } from './app.js';
 import { md, esc } from './md.js';
-import { kho } from './kho.js';
+import { kho, hienTk } from './kho.js';
 
 const TAB = [['chung', 'Trang web'], ['cong-cu', 'Công cụ'], ['huong-dan', 'Hướng dẫn'], ['dao-tao', 'Đào tạo'], ['trang', 'Trang thêm'], ['thanh-vien', 'Thành viên'], ['tien-do', 'Tiến độ học']];
 const VAI = { cho: 'Chờ duyệt', hoc: 'Người học', sua: 'Người soạn', quantri: 'Quản trị' };
@@ -14,7 +14,8 @@ const nho = (a, t, d = '', c = '') => `<button type="button" class="nut be vien 
 const lenxuong = (kieu, i, n, them = '') => (i ? nho('doicho', 'Lên', `data-k="${kieu}" data-i="${i}" data-j="${i - 1}" ${them}`) : '') + (i < n - 1 ? nho('doicho', 'Xuống', `data-k="${kieu}" data-i="${i}" data-j="${i + 1}" ${them}`) : '');
 const them = (a, ph, d = '') => `<div class="them"><input aria-label="${ph}" placeholder="${ph}"><button type="button" class="nut" data-a="${a}" ${d}>Thêm</button></div>`;
 const ve1 = (h) => `<a class="tiep" href="#/quan-tri/${h}">Quay lại danh sách</a>`;
-let G = {}; // phần đang sửa
+let G = {}, capXong = null; // phần đang sửa; tài khoản vừa cấp, chỉ hiện một lần
+const mkMoi = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789', n = crypto.getRandomValues(new Uint32Array(10)); return [...n].map((x) => c[x % c.length]).join(''); };
 
 export async function quantri(tab = 'chung', id) {
   let r = ''; const s = S.site, qt = S.toi.vai === 'quantri'; G = {};
@@ -34,7 +35,7 @@ export async function quantri(tab = 'chung', id) {
     else if (bai) r = `<h2>Đào tạo</h2>${s.vaitro.map((v, i) => `<div class="khoi" style="margin-top:28px"><form class="hang" data-vai="${v.id}"><input name="ten" aria-label="Tên vai trò" value="${esc(v.ten)}" style="flex:1 1 180px;font-weight:700"><input name="mo" aria-label="Mô tả" value="${esc(v.mo)}" style="flex:2 1 240px">${nho('luu-vai', 'Lưu tên', `data-id="${v.id}"`)}${lenxuong('vaitro', i, s.vaitro.length)}${nho('xoa', 'Xóa', `data-k="vaitro" data-id="${v.id}"`, 'do')}</form><div style="margin-top:10px">${v.bai.map((x, j) => `<div class="dong"><a href="#/quan-tri/dao-tao/${x.id}">${esc(x.ten)}</a>${x.noibo ? `<span class="mut nho hang" style="gap:6px">${ic('khoa')}Nội bộ</span>` : ''}${lenxuong('bai', j, v.bai.length, `data-t="${v.id}"`)}</div>`).join('')}</div>${them('them-bai', 'Tên bài mới', `data-t="${v.id}"`)}</div>`).join('')}<h3>Thêm vai trò</h3>${them('them-vai', 'Ví dụ: Người làm thumbnail')}`;
     else r = `<h2>Trang thêm</h2><p class="mut" style="margin:8px 0 16px">Trang tự viết, ví dụ nội quy hay liên hệ. Chọn được có hiện trên menu không.</p>${s.trang.map((x, i) => `<div class="dong"><a href="#/quan-tri/trang/${x.id}">${esc(x.ten)}</a><span class="mut nho">${[x.menu ? 'Trên menu' : '', x.noibo ? 'Nội bộ' : ''].filter(Boolean).join(', ')}</span>${lenxuong('trang', i, s.trang.length)}</div>`).join('')}${them('them-trang', 'Tên trang mới')}`;
   } else if (!qt) r = '<h2>Chỉ quản trị xem được phần này</h2>';
-  else if (tab === 'thanh-vien') { const ds = (await kho.ds('nguoi')).sort((a, b) => (b.vai === 'cho') - (a.vai === 'cho') || a.ten.localeCompare(b.ten)); r = `<h2>Thành viên</h2><p class="mut" style="margin:8px 0 16px">Người mới đăng nhập sẽ hiện ở đầu danh sách. Đổi vai là có hiệu lực ngay.</p>${ds.map((x) => `<div class="dong"><div>${esc(x.ten)}<p class="mut nho" style="font-weight:400">${esc(x.email)}</p></div>${x.id === S.toi.uid ? `<span class="mut">${VAI[x.vai]}, là bạn</span>` : `<select data-nguoi="${esc(x.id)}" data-cu="${x.vai}" aria-label="Vai của ${esc(x.ten)}" style="width:170px">${Object.entries(VAI).map(([k, t]) => `<option value="${k}"${k === x.vai ? ' selected' : ''}>${t}</option>`).join('')}</select>${nho('xoa-nguoi', 'Xóa', `data-id="${esc(x.id)}"`, 'do')}`}</div>`).join('')}`; }
+  else if (tab === 'thanh-vien') { const ds = (await kho.ds('nguoi')).sort((a, b) => (b.vai === 'cho') - (a.vai === 'cho') || a.ten.localeCompare(b.ten)); r = `<h2>Thành viên</h2><p class="mut" style="margin:8px 0 16px">Người mới đăng nhập sẽ hiện ở đầu danh sách. Đổi vai là có hiệu lực ngay.</p>${capXong ? `<div class="ghi vua-cap"><div><b>Đã cấp tài khoản cho ${esc(capXong.ten)}</b><pre>${esc(capXong.chu)}</pre><p class="nho mut">Mật khẩu chỉ hiện lần này, copy gửi cho người đó ngay.</p>${nho('copy-tk', 'Copy để gửi')}</div></div>` : ''}<details class="cap"${capXong ? '' : ds.length < 2 ? ' open' : ''}><summary>Cấp tài khoản mới</summary><form data-cap><div class="cap-o">${o('Tên người dùng', 'ten', '', 'Tên thật để dễ nhận ra.')}${o('Tài khoản', 'tk', '', 'Ví dụ: tuan.dung. Dùng email thật thì người đó tự lấy lại được mật khẩu.')}${o('Mật khẩu', 'mk', mkMoi(), 'Đã tạo sẵn, sửa được. Ít nhất 8 ký tự.')}<label class="o"><span>Vai</span><select name="vai">${['hoc', 'sua', 'quantri'].map((k) => `<option value="${k}">${VAI[k]}</option>`).join('')}</select></label></div><button type="button" class="nut" data-a="cap-tk">Cấp tài khoản</button></form></details>${ds.map((x) => `<div class="dong"><div>${esc(x.ten)}<p class="mut nho" style="font-weight:400">${esc(hienTk(x.email))}${x.cap ? '. Tài khoản được cấp' : x.xm === false ? '. <b>Email chưa xác minh</b>, hỏi lại người đó trước khi duyệt' : ''}</p></div>${x.id === S.toi.uid ? `<span class="mut">${VAI[x.vai]}, là bạn</span>` : `<select data-nguoi="${esc(x.id)}" data-cu="${x.vai}" aria-label="Vai của ${esc(x.ten)}" style="width:170px">${Object.entries(VAI).map(([k, t]) => `<option value="${k}"${k === x.vai ? ' selected' : ''}>${t}</option>`).join('')}</select>${nho('xoa-nguoi', 'Xóa', `data-id="${esc(x.id)}"`, 'do')}`}</div>`).join('')}`; }
   else if (tab === 'tien-do') { const [ng, td] = await Promise.all([kho.ds('nguoi'), kho.ds('tiendo')]), bs = moiBai(); r = `<h2>Tiến độ học</h2><p class="mut" style="margin:8px 0 16px">Một bài tính là xong khi đã tích hết phần tự kiểm tra.</p><div class="cuon"><table><thead><tr><th>Người học</th><th>Xong</th><th>Bài gần nhất chưa xong</th></tr></thead><tbody>${ng.filter((x) => x.vai !== 'cho').map((x) => { const t = (td.find((y) => y.id === x.id) || {}).bai || {}, xong = (b) => t[b.id]?.length && t[b.id].every(Boolean), con = bs.find((b) => !xong(b)); return `<tr><td>${esc(x.ten)}</td><td>${bs.filter(xong).length} / ${bs.length}</td><td>${con ? esc(con.ten) : 'Đã xong hết'}</td></tr>`; }).join('')}</tbody></table></div>`; }
   return ['Quản trị', `<section class="bang gon"><div class="qt"><nav class="muc-luc" aria-label="Quản trị">${TAB.filter(([k]) => qt || !['thanh-vien', 'tien-do'].includes(k)).map(([k, t]) => `<a href="#/quan-tri/${k}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div>${r}</div></div></section>`];
 }
@@ -76,6 +77,8 @@ export async function suKienQt(b) {
   }
   if (a === 'anh-tool') { const f = await chonAnh($('input[type=file]', b.parentNode)); if (f) { b.closest('form').elements.anh.value = await taiAnh(f, false); S.sua = true; bao('Đã tải ảnh, bấm Lưu để dùng.'); } return; }
   if (a === 'luu') { const f = b.closest('form'); b.disabled = true; b.textContent = 'Đang lưu'; try { await LUU[d.viec](Object.fromEntries(new FormData(f))); S.sua = false; bao('Đã lưu.'); if (d.viec === 'chung') ve(true); } finally { b.disabled = false; b.textContent = 'Lưu'; } return; }
+  if (a === 'cap-tk') { const f = Object.fromEntries(new FormData(b.closest('form'))); if (!f.ten.trim() || !f.tk.trim()) throw new Error('Điền tên người dùng và tài khoản đã.'); b.disabled = true; try { await kho.capTk(f.tk, f.ten.trim(), f.mk, f.vai); } finally { b.disabled = false; } capXong = { ten: f.ten.trim(), chu: `Web: ${location.href.split(/[?#]/)[0]}\nTài khoản: ${f.tk.trim().toLowerCase()}\nMật khẩu: ${f.mk}` }; await ve(true); capXong = null; return; }
+  if (a === 'copy-tk') { await navigator.clipboard.writeText($('pre', b.parentNode).textContent); bao('Đã copy.'); return; }
   const dongY = async (t) => { if (!await hoi(t)) throw null; };
   const ten = () => { const i = $('input', b.parentNode), v = i.value.trim(); if (!v) { i.focus(); throw new Error('Gõ tên trước đã.'); } return v; };
   try {
@@ -96,6 +99,6 @@ export async function suKienQt(b) {
     ve(true);
   } catch (e) { if (e) throw e; }
 }
-document.addEventListener('input', (e) => { if (e.target.closest('.qt form') && !e.target.closest('[data-vai]')) S.sua = true; });
-document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[data-a=luu],[data-a=luu-vai]', e.target); if (b) b.click(); });
+document.addEventListener('input', (e) => { if (e.target.closest('.qt form') && !e.target.closest('[data-vai], [data-cap]')) S.sua = true; });
+document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[data-a=luu],[data-a=luu-vai],[data-a=cap-tk]', e.target); if (b) b.click(); });
 document.addEventListener('change', async (e) => { const s = e.target; if (!s.dataset || !s.dataset.nguoi) return; try { await kho.sua('nguoi/' + s.dataset.nguoi, { vai: s.value }); s.dataset.cu = s.value; bao('Đã đổi vai.'); } catch (x) { s.value = s.dataset.cu; bao(x.message, 1); } });
