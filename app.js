@@ -57,6 +57,7 @@ export function veDau() {
   $('#chan').innerHTML = `<div><p style="font-weight:800;font-size:20px">${esc(s.ten)}</p><p>${esc(s.chan)}</p></div><div class="hang" style="gap:0 24px">${muc.map((x) => a(x).replace(' aria-current="page"', '')).join('')}</div>`;
 }
 export function doMau() {
+  if (S.site.v) try { localStorage.setItem('ten-web', S.site.ten); } catch (e) { /* bỏ */ } // màn chờ lần sau dùng
   const m = /^#[0-9a-f]{6}$/i.test(S.site.mau) ? S.site.mau : '#f7c948', [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(m.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
   document.documentElement.style.setProperty('--mau', m); document.documentElement.style.setProperty('--tren', .2126 * r + .7152 * g + .0722 * b > .2 ? '#17181b' : '#ffffff');
 }
@@ -210,7 +211,7 @@ async function napKho() { // nội dung sửa trên web thay cho bản gốc đi
 }
 (async () => {
   let site, hd, bai; try { [site, hd, bai] = await Promise.all(['site', 'huongdan', 'bai'].map((f) => fetch(`dulieu/${f}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}.json ${r.status}`); return r.json(); }))); }
-  catch (e) { console.warn(e); $('#dau').innerHTML = '<a class="ten" href="#/">STRONGER EDUCATION</a>'; [document.title, $('#noi-dung').innerHTML] = manLoi(e, 'du-lieu'); return; }
+  catch (e) { console.warn(e); $('#dau').innerHTML = `<a class="ten" href="#/">${esc($('.mo-web h1').textContent)}</a>`; [document.title, $('#noi-dung').innerHTML] = manLoi(e, 'du-lieu'); return; }
   S.site = site; S.toolGoc = site.tools; S.baiGoc = bai; S.hd = Object.fromEntries(Object.entries(hd).map(([k, muc]) => [k, { v: 0, muc }])); S.hdGoc = hd; S.site.tools.forEach((t) => { try { S.ban[t.id] = JSON.parse(localStorage.getItem('ban:' + t.kho)).ds; } catch (e) { /* chưa có */ } }); doMau(); if (!kho.co) await napTd();
   let xong = false; const lan1 = () => { if (!xong) { xong = true; ve(); } };
   if (kho.co) { setTimeout(lan1, 2500); moKho(async (u) => { S.toi = u; await napTd(); try { if (!S.daNap) { S.daNap = true; await napKho(); doMau(); } } catch (e) { S.napLoi = true; console.warn('Không đọc được kho', e); } khoXong(); if (veCho()) return; if (xong) { if (!S.sua) await ve(true); } else lan1(); }).catch((e) => { console.warn(e); S.khoLoi = e; khoXong(); bao('Chưa nối được phần đăng nhập.', 1); lan1(); }); } else lan1();
