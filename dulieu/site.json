@@ -20,13 +20,12 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
-     "ban": "1.0.11",
+     "ban": "1.0.12",
      "ngay": "2026-12-26",
-     "co": 198536649,
+     "co": 198552136,
      "moi": [
-      "Chụp comment tìm kỹ hơn: xem cả câu trả lời và thứ tự Mới nhất.",
-      "Dán link comment để chụp thẳng.",
-      "Doc chép sai đầu câu vẫn nhận ra comment."
+      "Làm phụ đề xong có thông báo ở góc màn hình.",
+      "Bấm vào thông báo để mở app, hoặc mở luôn thư mục chứa file."
      ]
     }
    ]
