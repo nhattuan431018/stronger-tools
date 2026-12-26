@@ -1,0 +1,58 @@
+{
+ "cai-cong-cu": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Tải và cài [STRONGER EDIT](#/cong-cu/stronger-edit), mở app, bấm nút vàng để tải phần còn thiếu.\n2. Vào **Cắt Premiere**, bấm **Cài vào Premiere**.\n3. Tải và cài [GIPHY Search](#/cong-cu/giphy-search), tạo key riêng của mình.\n4. Lưu project, tắt hẳn Premiere rồi mở lại.",
+  "kiem": [
+   "Cài xong, mở được STRONGER EDIT",
+   "Thấy STRONGER EDIT trong menu Extensions của Premiere",
+   "Dán key và tìm được GIF đầu tiên"
+  ]
+ },
+ "mo-du-an": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Trong Google Doc, bấm Chia sẻ, để **Bất kỳ ai có đường liên kết** đều xem được.\n2. Mở app, dán link doc và chọn thư mục của ngày.\n3. Bấm **Đọc doc**, so số video, số comment và số câu voice với doc.\n\nXem kỹ hơn ở [Mở dự án bằng Google Doc](#/huong-dan/stronger-edit/doc).",
+  "kiem": [
+   "App đọc đủ số video và comment trong doc",
+   "Biết thư mục source, cmt, voice, product dùng để làm gì"
+  ]
+ },
+ "tai-va-chup": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Đọc doc xong, app tự tải video và chụp comment.\n2. Video báo lỗi thì bấm **Thử lại**. YouTube đòi đăng nhập thì làm theo [hướng dẫn này](#/huong-dan/stronger-edit/yt).\n3. Comment không tìm thấy thì sửa chữ cho khớp YouTube rồi bấm **Tìm lại**.\n\n> Đừng đổi tên các file video app đã đặt. Phần cắt dựa vào số trong tên để biết video nào.",
+  "kiem": [
+   "Tải đủ video trong doc",
+   "Chụp đủ comment, hoặc biết comment nào đã bị xóa"
+  ]
+ },
+ "cat-premiere": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Mở project của ngày và sequence cần dựng, đóng các project khác.\n2. Trong app, bấm **Gửi sang Premiere**.\n3. Sang Premiere xem bảng: thứ tự voice, mốc video, bài nhạc. Sửa hết dòng đỏ.\n4. Bấm **Dựng lên timeline** và chờ tới khi báo xong.\n\nXem kỹ hơn ở [Cắt trong Premiere](#/huong-dan/stronger-edit/cat).",
+  "kiem": [
+   "Bảng trong Premiere không còn dòng đỏ",
+   "Dựng xong, voice và video nằm đúng thứ tự",
+   "Biết bản sao lưu project nằm ở đâu"
+  ]
+ },
+ "phu-de": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Render timeline ra MP3 hoặc MP4.\n2. Kéo file vào mục **Phụ đề**. Đang mở Premiere thì chọn **Nhẹ máy**.\n3. Bấm **Bắt đầu làm**, lấy file .srt ở thư mục ghi trong ô Lưu vào.\n4. Xem lại tên người và những chỗ nói lầm bầm.\n\nXem kỹ hơn ở [Làm phụ đề](#/huong-dan/stronger-edit/sub).",
+  "kiem": [
+   "Có file .srt khớp với video",
+   "Đã sửa tên người bị nghe sai"
+  ]
+ },
+ "file-kich-ban": {
+  "noibo": false,
+  "video": "",
+  "than": "### Các bước\n1. Mở dự án của ngày trong app.\n2. Bấm **Lưu kịch bản voice**. File .txt có mỗi đoạn một câu, đúng số thứ tự.\n3. Đưa file đó sang tool làm voice. Giữ lại file trong thư mục của ngày để app khớp voice cho đúng.\n\nXem kỹ hơn ở [Voice và file kịch bản](#/huong-dan/stronger-edit/voice).",
+  "kiem": [
+   "Số dòng trong file .txt bằng số câu voice",
+   "File .txt nằm trong thư mục của ngày"
+  ]
+ }
+}

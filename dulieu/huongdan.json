@@ -1,0 +1,96 @@
+{
+ "stronger-edit": [
+  {
+   "id": "cai",
+   "ten": "Cài đặt",
+   "than": "Cần Windows 10 hoặc 11 bản 64-bit và có mạng. Máy không cần có sẵn Python hay .NET. Muốn cắt video thì máy phải có Premiere Pro.\n\n1. Nếu nhận file zip thì bấm chuột phải, chọn giải nén ra trước.\n2. Chạy **2. Cài đặt STRONGER EDIT.exe**. Windows có thể hiện cảnh báo vì bộ cài chưa mua chữ ký: bấm **More info** rồi **Run anyway**.\n3. Bấm **Cài đặt**. Xong sẽ có biểu tượng STRONGER EDIT ngoài desktop.\n4. Mở app. Máy còn thiếu phần nào thì app hiện màn dưới đây, bấm nút vàng để tải.\n\n![Màn cài đặt lần đầu, liệt kê bốn chức năng và dung lượng cần tải](anh/se-cai.webp)\n\n- Máy chưa có gì thì tải tối đa khoảng 5,7 GB, phần lớn là phụ đề. Phần nào xong thì dùng được phần đó ngay.\n- Mất mạng hoặc tắt app giữa chừng thì lần sau tải tiếp, không tải lại từ đầu.\n- Máy đã có sẵn đồ của tool cũ thì app nhận ra và dùng lại.\n- Muốn để dữ liệu ở ổ khác thì bấm **Đổi chỗ cài** trước khi tải."
+  },
+  {
+   "id": "quytrinh",
+   "ten": "Làm một video từ đầu tới cuối",
+   "than": "1. **Dán link Google Doc** và chọn thư mục của ngày. App tự tải video và chụp comment.\n2. **Làm voice** ở tool riêng, bỏ file vào thư mục `voice`. Đủ voice và video thì app báo.\n3. **Mở project của ngày trong Premiere**, sang app bấm **Gửi sang Premiere**.\n4. **Xem lại bảng** trong Premiere rồi bấm **Dựng lên timeline**.\n5. Dựng xong, render ra MP3 hoặc MP4 rồi **kéo vào mục Phụ đề**.\n\nKhông làm theo dự án cũng được: bốn mục bên trái đều dùng riêng được."
+  },
+  {
+   "id": "doc",
+   "ten": "Mở dự án bằng Google Doc",
+   "than": "![Màn mở dự án mới với ô dán link doc và ô thư mục của ngày](anh/se-main.webp)\n\n1. Trong Google Doc, bấm Chia sẻ và để **Bất kỳ ai có đường liên kết** đều xem được.\n2. Dán link vào ô đầu, chọn thư mục của ngày, ví dụ `D:\\VIDEO\\THANG 12\\26.12`.\n3. Bấm **Đọc doc**.\n\nApp chia mỗi thứ vào một thư mục con. Tên các thư mục này đổi được trong Cài đặt.\n\n```\n26.12\\\n   source\\    video tải về: 26.12 (1).mp4, 26.12 (2).mp4\n   cmt\\       ảnh comment: video_01_01.png\n   voice\\     voice bỏ vào đây: 26.12 (1).mp3, 26.12 (2).mp3\n   product\\   project Premiere, file render, phụ đề\n   26.12.txt  kịch bản voice, mỗi đoạn một câu\n```\n\n![Màn dự án cho biết đã tải mấy video, chụp mấy comment, còn thiếu voice nào](anh/se-duan.webp)\n\nDoc vừa sửa thì bấm **Đọc lại doc**. Muốn đổi sang ngày khác thì bấm vào ô dự án ở góc trái."
+  },
+  {
+   "id": "tai",
+   "ten": "Tải video",
+   "than": "### Video trong doc\n\nApp tự tải và tự đặt tên theo ngày và số thứ tự trong doc. Đừng đổi tên các file này, vì phần cắt dựa vào số đó để biết video nào.\n\n![Danh sách video trong doc đang tải](anh/se-tai.webp)\n\n### Link riêng\n\nBấm **Dán link riêng** để tải video YouTube hoặc TikTok bất kỳ. Mỗi dòng một link. App lấy tên video trước, sửa tên file nếu cần rồi mới bấm tải.\n\n![Màn dán link riêng với một video sẵn sàng tải](anh/se-rieng.webp)"
+  },
+  {
+   "id": "yt",
+   "ten": "Đăng nhập YouTube",
+   "than": "**Bình thường không cần.** Phần lớn video công khai tải được luôn, không cần đăng nhập hay cookie. Chỉ đăng nhập khi app báo **YouTube đòi đăng nhập**, thường gặp ở video giới hạn tuổi hoặc khi YouTube nghi máy là bot.\n\n![Mục Tài khoản YouTube và File cookie dự phòng trong Cài đặt](anh/se-yt.webp)\n\n1. Vào **Cài đặt**, ở mục Tài khoản YouTube bấm **Đăng nhập**. Video đang bị lỗi này cũng có sẵn nút **Đăng nhập YouTube** ngay bên cạnh.\n2. App mở một cửa sổ Edge hoặc Chrome riêng, tách khỏi trình duyệt bạn hay dùng. Đăng nhập Google ở đó như bình thường.\n3. Đăng nhập xong, cửa sổ chuyển tới kênh Blender rồi tự đóng. Kênh này chỉ là dấu hiệu để app biết đã xong. Cửa sổ không tự đóng thì đóng tay.\n4. App hiện **Đã đăng nhập** và tự tải lại các video bị lỗi vì chưa đăng nhập.\n\n> - **Nên dùng tài khoản phụ.** YouTube có thể hạn chế tài khoản dùng để tải nhiều video.\n> - Mật khẩu chỉ gõ trên trang của Google, app không thấy. App giữ phiên đăng nhập trên máy này.\n> - Muốn bỏ thì bấm **Đăng xuất**, app xóa phiên đã lưu.\n\n### Dùng file cookie, khi không đăng nhập được\n\nỞ mục **File cookie dự phòng**, bấm **Chọn file** rồi chọn file cookie YouTube dạng `.txt` hoặc `.json` đã xuất từ trình duyệt. App chỉ dùng file này khi chưa đăng nhập.\n\nAi có file cookie thì vào được tài khoản đó, nên đừng gửi file này cho người khác. Hết dùng thì bấm **Bỏ**."
+  },
+  {
+   "id": "cmt",
+   "ten": "Chụp comment",
+   "than": "Có dự án thì app tự chụp các comment ghi trong doc. Muốn chụp doc khác thì dán link vào khung bên phải.\n\n![Màn chụp comment, một comment không tìm thấy và các ảnh đã chụp](anh/se-cmt.webp)\n\n- **Không thấy comment:** chữ trong doc khác chữ trên YouTube, hoặc comment đã bị xóa. Bấm **Mở video** để xem chữ đúng, sửa vào ô rồi bấm **Tìm lại**.\n- **Cỡ ảnh và viền:** hình mẫu nhỏ cho thấy viền dày hay mỏng. Đổi xong phải bấm **Chụp lại từ đầu** thì ảnh cũ mới đổi theo.\n- **Đưa ảnh vào Premiere:** lúc bấm Gửi sang Premiere, mọi ảnh trong thư mục comment tự đi kèm, gồm cả ảnh bạn tự chụp bù. Chụp xong sau khi đã dựng thì bấm **Đưa ảnh vào Premiere** ngay trong màn này."
+  },
+  {
+   "id": "voice",
+   "ten": "Voice và file kịch bản",
+   "than": "App đếm voice theo số trong tên file. Tên kiểu nào cũng được, miễn có số thứ tự: `26.12 (1).mp3`, `Voice_001.wav`, `1.mp3`. Thư mục voice cũng không cần đặt tên là `voice`, app tự tìm trong thư mục của ngày. App tìm sai thì bấm **Đổi thư mục**.\n\n> **Số voice khác số câu trong doc**, ví dụ doc có thêm comment nên đếm ra 105 câu mà chỉ có 97 voice:\n\n> - Có file kịch bản đã dùng làm voice thì để file `.txt` đó vào thư mục của ngày hoặc thư mục voice. Tên gì cũng được, app nhận theo nội dung. Đây là cách chính xác nhất.\n> - Không có thì vào Cắt Premiere, bấm **Voice đủ rồi, dùng 97 file này**. Extension so độ dài từng file voice để biết câu nào không có voice.\n> - Trong Premiere, mở mục **Câu nào có voice** để xem lại. Sai câu nào thì chọn lại **có voice**, **không có voice** hoặc **chung câu trên**.\n\n### Voice chỉ có một file dài cho cả bài\n\n1. Bỏ file đó vào thư mục của ngày hoặc thư mục voice, tên gì cũng được.\n2. Vào **Cắt Premiere**, bấm **Cắt theo kịch bản**. App không tự thấy file thì bấm **Chọn file voice**.\n3. App nghe cả file, dò từng câu trong doc rồi cắt vào thư mục `voice đã cắt`, mỗi câu một file. File gốc giữ nguyên.\n4. Xem kết quả: câu nào trong doc không thấy đọc, chỗ nào đọc mà doc không có, voice nào nên nghe lại. Bấm ▶ để nghe thử ngay trong app.\n5. **Nghỉ giữa hai câu:** nhập số tùy ý, tính theo giây hoặc mili giây. Quãng nghỉ được lấp sẵn vào cuối từng file, nên các voice nằm sát nhau trên timeline mà nghe vẫn có chỗ nghỉ. Cắt xong muốn đổi thì sửa số rồi bấm **Áp dụng**, app không phải nghe lại.\n6. Đủ video thì bấm **Gửi sang Premiere** như bình thường. Đã dựng timeline rồi mới đổi quãng nghỉ thì phải dựng lại.\n\n![App thấy một file voice dài và mời cắt theo kịch bản](anh/se-voicedai.webp)\n\nPhần này dùng chung máy nghe với Phụ đề, nên chức năng Phụ đề phải cài xong. Có card NVIDIA thì bài 13 phút mất khoảng 4 phút, máy không có card thì lâu hơn nhiều. Chỉ dùng được với voice tiếng Anh.\n\nChưa có file kịch bản thì bấm **Lưu kịch bản voice** ở màn dự án, app lấy từ doc ra, mỗi đoạn một câu."
+  },
+  {
+   "id": "cat",
+   "ten": "Cắt trong Premiere",
+   "than": "### Cài extension, chỉ làm một lần\n\n1. Vào mục **Cắt Premiere**, bấm **Cài vào Premiere**.\n2. Lưu project, tắt hẳn Premiere rồi mở lại.\n3. Trong Premiere, mở **Window > Extensions > STRONGER EDIT**.\n\n![Màn cài extension vào Premiere](anh/se-ext.webp)\n\n### Mỗi lần cắt\n\n1. Mở project của ngày. File project nên nằm trong thư mục của ngày, ví dụ trong `product`.\n2. Mở sequence cần dựng, để trống phần voice và video. Đóng các project khác.\n3. Trong app bấm **Gửi sang Premiere**. Voice, video và ảnh comment tự được import, ảnh nằm trong bin `cmt`. File đã có thì không import lại.\n4. Sang Premiere xem bảng: thứ tự voice, mốc video, bài nhạc. Sửa được ngay trong bảng.\n5. Hết dòng đỏ thì bấm **Dựng lên timeline**. Đừng bấm gì trong Premiere cho tới khi báo xong.\n\n![Màn cắt Premiere khi đã đủ voice và video](anh/se-cat.webp)\n\n> Muốn có nhạc nền thì project phải có sẵn bin nhạc. Trước khi dựng, extension lưu một bản project vào thư mục `sao luu tool` cạnh file project."
+  },
+  {
+   "id": "sub",
+   "ten": "Làm phụ đề",
+   "than": "1. Kéo file đã render vào, hoặc bấm **Chọn file**. Thêm nhiều file cùng lúc được.\n2. Đang mở Premiere thì chọn **Nhẹ máy**, không thì chọn **Nhanh**.\n3. Bấm **Bắt đầu làm**. File `.srt` nằm ở thư mục ghi trong ô Lưu vào.\n\n![Màn làm phụ đề với một file đang chờ](anh/se-sub.webp)\n\nMáy có card NVIDIA thì chạy nhanh. Không có thì vẫn làm được nhưng chậm hơn nhiều. Làm xong nên xem lại tên người và chỗ nói lầm bầm."
+  },
+  {
+   "id": "loi",
+   "ten": "Lỗi hay gặp",
+   "than": "| Hiện tượng | Cách xử lý |\n|---|---|\n| Không đọc được doc | Kiểm tra doc đã để ai có link cũng xem được chưa. |\n| Tải video bị lỗi | Vào Cài đặt, bấm **Cập nhật** ở mục Bộ tải yt-dlp rồi thử lại. Nếu báo YouTube đòi đăng nhập thì làm theo mục [Đăng nhập YouTube](#/huong-dan/stronger-edit/yt). |\n| Không thấy STRONGER EDIT trong menu Extensions | Tắt hẳn Premiere rồi mở lại. Vẫn không thấy thì vào Cắt Premiere, bấm **Cài lại**. |\n| Nút Gửi sang Premiere bị mờ | Trong Premiere phải đang mở project và mở bảng STRONGER EDIT. |\n| Số câu và số voice lệch nhau | Mở mục **Câu nào có voice** trong bảng ở Premiere, xem lại các câu bị gạch ngang. Xem thêm phần [Voice và file kịch bản](#/huong-dan/stronger-edit/voice). |\n| Báo project không nằm trong thư mục ngày | Mở đúng project của ngày. Nếu đúng là project đó nhưng lưu ở chỗ khác thì bấm **Đúng project này, vẫn gửi**. |\n| Báo sequence không thuộc project | Đang mở nhiều project cùng lúc. Đóng bớt, chỉ để project cần dựng. |\n| Timeline đã có voice hoặc video | Extension chỉ dựng vào timeline chưa cắt. Dựng dở thì dùng File > Revert, sau đó bấm **Đọc content**. Revert bỏ hết những gì chưa lưu. |\n| Dừng ở bước nào đó khi đang dựng | Chụp lại dòng chữ đỏ trong bảng và gửi cho người làm app. |"
+  },
+  {
+   "id": "capnhat",
+   "ten": "Cập nhật bản mới",
+   "than": "Từ bản 1.0.9, mỗi lần mở app tự kiểm tra bản mới. Có thì hiện thông báo ở đầu màn hình.\n\n1. Bấm **Cập nhật**. App tự tải, tự cài rồi mở lại. Đang tải video hay làm phụ đề dở thì app chờ xong mới cài.\n2. Extension cũng tự lên bản mới. Đang mở Premiere thì lưu project, tắt hẳn Premiere rồi mở lại.\n\nBấm **Để sau** thì lần mở app tới sẽ hỏi lại. Muốn tự kiểm tra thì vào **Cài đặt**, bấm **Kiểm tra bản mới**. Dự án, cài đặt và dữ liệu đã tải vẫn còn.\n\n> **Máy đang dùng bản 1.0.8 trở xuống** phải cập nhật bằng tay một lần: đóng app, chạy file **4. Update**, rồi mở app."
+  },
+  {
+   "id": "go",
+   "ten": "Gỡ cài đặt",
+   "than": "1. Đóng app và tắt Premiere.\n2. Chạy **3. Gỡ cài đặt STRONGER EDIT.exe**. Không còn file đó thì mở Start Menu, tìm **Gỡ STRONGER EDIT**.\n3. Khi được hỏi có xóa sạch dữ liệu không, chọn theo bảng dưới.\n| Chọn | Kết quả |\n|---|---|\n| No | Gỡ app và extension. Giữ cài đặt và đồ đã tải, lần sau cài lại khỏi tải. |\n| Yes | Xóa thêm danh sách dự án gần đây, cài đặt, đăng nhập YouTube trong app và đồ app đã tải về. |\n\nCả hai cách đều **không xóa** video, ảnh comment, voice, phụ đề và project của bạn."
+  }
+ ],
+ "giphy-search": [
+  {
+   "id": "gioi-thieu",
+   "ten": "Giới thiệu",
+   "than": "Tìm GIF và sticker trên GIPHY ngay trong Premiere Pro, bấm hoặc kéo là vào timeline. Đây là extension riêng, không cần cài app nào khác.\n\n![Bảng GIPHY Search với ô tìm, ba tùy chọn và lưới GIF](anh/gif.webp)"
+  },
+  {
+   "id": "cai-dat",
+   "ten": "Cài đặt",
+   "than": "Cần Windows và Premiere Pro 2020 trở lên.\n\n1. Giải nén file zip, chạy **2. Cài đặt GIPHY Search.exe** rồi bấm **OK**. Windows hiện bảng cảnh báo thì bấm **More info**, rồi **Run anyway**.\n2. Lưu project, tắt hẳn Premiere rồi mở lại.\n3. Trong Premiere, mở **Window > Extensions > GIPHY Search**.\n\nExtension chưa mua chữ ký của Adobe, nên bộ cài bật chế độ cho phép Premiere chạy extension chưa ký (PlayerDebugMode) cho tài khoản Windows đang dùng."
+  },
+  {
+   "id": "lay-api-key-chi-lam-mot-lan",
+   "ten": "Lấy API key, chỉ làm một lần",
+   "than": "1. Trong bảng, bấm **Lấy key**. Trình duyệt mở trang GIPHY Developers.\n2. Đăng ký hoặc đăng nhập tài khoản GIPHY, tạo một key mới, chọn loại **API** (không phải SDK).\n3. Copy key, dán vào ô **API key** trong bảng rồi bấm **Lưu**.\n\nMỗi người nên dùng key của mình. Dùng chung thì nhanh hết lượt tìm. Muốn đổi key thì bấm nút **Key**."
+  },
+  {
+   "id": "cach-dung",
+   "ten": "Cách dùng",
+   "than": "| Muốn | Làm |\n|---|---|\n| Tìm GIF | Gõ từ khóa, nên gõ tiếng Anh, rồi Enter. Để trống thì hiện GIF đang nổi. |\n| Thêm tại playhead | Bấm vào GIF. Nó được đặt lên track trống phía trên, không đè clip đang có. |\n| Thả đúng chỗ mình muốn | Rê chuột lên GIF, chờ hiện viền xanh rồi kéo vào timeline. |\n| Chỉ đưa vào project | Rê chuột lên GIF, bấm **Bin** ở góc. File nằm trong bin **GIPHY**. |\n| Ảnh nền trong | Đổi ô đầu tiên sang **Sticker**. |\n| Chỉnh cỡ | Chọn vừa khung, nửa khung, nhỏ 30% hoặc cỡ gốc trước khi thêm. |\n| Lặp nhiều lần | Chọn x1 tới x5. Chỉ có tác dụng khi bấm, không có tác dụng khi kéo. |\n\nFile tải về nằm trong thư mục **GIPHY** cạnh file project. Project chưa lưu thì nằm trong **Documents\\GIPHY**. Chuyển project sang máy khác nhớ chép cả thư mục này."
+  },
+  {
+   "id": "loi-hay-gap",
+   "ten": "Lỗi hay gặp",
+   "than": "| Hiện tượng | Cách xử lý |\n|---|---|\n| Không thấy GIPHY Search trong menu | Tắt hẳn Premiere rồi mở lại. Vẫn không thấy thì chạy lại bộ cài, chọn **Yes**. |\n| API key không đúng hoặc đã hết lượt | Dán lại key, hoặc tạo key mới. |\n| Hết lượt tìm của key | Đợi một lúc rồi tìm lại. |\n| Đang tải, chờ hiện viền xanh rồi kéo lại | GIF chưa tải xong. Giữ chuột trên GIF tới khi có viền xanh. |\n| Đã import nhưng chưa mở sequence nào | Mở sequence cần dùng rồi bấm lại. |"
+  },
+  {
+   "id": "cap-nhat-va-go",
+   "ten": "Cập nhật và gỡ",
+   "than": "Có bản mới thì tải zip về, chạy lại bộ cài và chọn **Yes**. Muốn gỡ thì chạy bộ cài, chọn **No**. GIF đã tải vẫn được giữ lại.\n\nGIF do GIPHY cung cấp và thuộc về người tạo ra nó. Kiểm tra quyền sử dụng trước khi đưa vào video kiếm tiền."
+  }
+ ]
+}

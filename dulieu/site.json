@@ -1,0 +1,137 @@
+{
+ "v": 0,
+ "ten": "STRONGER EDUCATION",
+ "anh": "anh/se-main.webp",
+ "mau": "#ff8b3d",
+ "tieude": "Mọi công cụ làm video, ở một chỗ",
+ "phu": "Tải tool bản mới nhất, xem cách dùng và học việc theo từng bước.",
+ "chan": "Công cụ, hướng dẫn và tài liệu đào tạo của nhóm.",
+ "tools": [
+  {
+   "id": "stronger-edit",
+   "ten": "STRONGER EDIT",
+   "mo": "App Windows lo cả bốn việc, từ tải video tới phụ đề. Tự cập nhật khi có bản mới.",
+   "can": "Cần Windows 10 hoặc 11, bản 64-bit.",
+   "kho": "nhattuan431018/stronger-edit",
+   "file": "StrongerEdit.zip",
+   "anh": "anh/se-tai.webp",
+   "nang": "- **Tải video** Dán link Google Doc, app tải và đặt tên theo thứ tự.\n- **Chụp comment** Tìm đúng comment ghi trong doc rồi chụp thành ảnh.\n- **Cắt Premiere** Ghép voice, video và nhạc lên timeline.\n- **Phụ đề** Kéo file đã render vào, nhận file .srt.",
+   "moi": "1. Tải file zip rồi giải nén.\n2. Chạy **2. Cài đặt STRONGER EDIT**. Windows cảnh báo thì bấm More info, Run anyway.\n3. Mở app, bấm nút vàng để tải phần còn thiếu.",
+   "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
+   "du": [
+    {
+     "ban": "1.0.10",
+     "ngay": "2026-12-26",
+     "co": 198515453,
+     "moi": [
+      "Có nút quay lại ở mọi màn.",
+      "Cài, tạm dừng, tải tiếp từng phần ngay trong Cài đặt.",
+      "Tải cùng lúc được tới 6 video."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giphy-search",
+   "ten": "GIPHY Search",
+   "mo": "Extension Premiere. Tìm GIF, sticker rồi kéo thẳng vào timeline.",
+   "can": "Cần Windows và Premiere Pro 2020 trở lên.",
+   "kho": "nhattuan431018/giphy-premiere-panel",
+   "file": "GiphySearch.zip",
+   "anh": "anh/gif.webp",
+   "nang": "- **Tìm GIF và sticker** Tìm trên GIPHY ngay trong Premiere.\n- **Bấm để thêm** Đặt tại playhead, vào track trống nên không đè clip đang có.\n- **Kéo thả** Thả vào đúng chỗ mình muốn trên timeline.\n- **Chỉnh sẵn** Chọn cỡ trên khung hình và số lần lặp.",
+   "moi": "1. Tải file zip rồi giải nén.\n2. Chạy **2. Cài đặt GIPHY Search**, bấm OK.\n3. Lưu project, tắt hẳn Premiere rồi mở lại. Vào Window > Extensions > GIPHY Search.",
+   "cu": "- Tải zip bản mới, chạy lại bộ cài và chọn **Yes**.",
+   "du": [
+    {
+     "ban": "1.0.0",
+     "ngay": "2026-12-26",
+     "co": 54244,
+     "moi": [
+      "Bản đầu tiên.",
+      "Tìm GIF, sticker rồi bấm hoặc kéo vào timeline."
+     ]
+    }
+   ]
+  }
+ ],
+ "vaitro": [
+  {
+   "id": "bat-dau",
+   "ten": "Bắt đầu",
+   "mo": "Ai cũng học, ngày đầu tiên",
+   "bai": [
+    {
+     "id": "cai-cong-cu",
+     "ten": "Cài STRONGER EDIT và GIPHY Search",
+     "noibo": false
+    },
+    {
+     "id": "dat-ten-file",
+     "ten": "Cách nhóm đặt tên file và thư mục",
+     "noibo": true
+    },
+    {
+     "id": "bao-mat",
+     "ten": "Quy tắc bảo mật tài khoản",
+     "noibo": true
+    }
+   ]
+  },
+  {
+   "id": "nguoi-dung",
+   "ten": "Người dựng",
+   "mo": "Làm được một video từ đầu tới cuối",
+   "bai": [
+    {
+     "id": "mo-du-an",
+     "ten": "Mở dự án từ Google Doc",
+     "noibo": false
+    },
+    {
+     "id": "tai-va-chup",
+     "ten": "Tải video và chụp comment",
+     "noibo": false
+    },
+    {
+     "id": "cat-premiere",
+     "ten": "Cắt trong Premiere",
+     "noibo": false
+    },
+    {
+     "id": "gif-nhac",
+     "ten": "Thêm GIF, nhạc và hiệu ứng",
+     "noibo": true
+    },
+    {
+     "id": "phu-de",
+     "ten": "Làm phụ đề và xuất file",
+     "noibo": false
+    }
+   ]
+  },
+  {
+   "id": "kich-ban",
+   "ten": "Người viết kịch bản",
+   "mo": "Viết doc để app đọc được",
+   "bai": [
+    {
+     "id": "cau-truc-doc",
+     "ten": "Cấu trúc một Google Doc chuẩn",
+     "noibo": true
+    },
+    {
+     "id": "chon-doan",
+     "ten": "Chọn đoạn video và comment",
+     "noibo": true
+    },
+    {
+     "id": "file-kich-ban",
+     "ten": "Lấy file kịch bản để làm voice",
+     "noibo": false
+    }
+   ]
+  }
+ ],
+ "trang": []
+}
