@@ -1,7 +1,7 @@
 :root { color-scheme: light; --ink: #17181b; --mau: #ff8b3d; --tren: #17181b; --mut: #55585f; --line: #d9dade; --nen: #f3f3f0; --xanh: #0a4fb0; --do: #a92318; --le: max(16px, calc((100vw - 1152px) / 2), 5vw); }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: 16px; }
+html { scroll-padding-top: 84px; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); background: #fff; font: 17px/1.55 'Be Vietnam Pro', 'Segoe UI', sans-serif; overflow-wrap: break-word; }
 main { flex: 1; outline: 0; }
 h1, h2, h3, h4, p { margin: 0; } h1, h2 { font-weight: 800; text-wrap: balance; } h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12; } h2 { font-size: 30px; line-height: 1.2; } h3 { font-size: 21px; line-height: 1.3; } h4 { font-size: 18px; }
@@ -60,5 +60,38 @@ dialog { border: 0; border-radius: 12px; padding: 24px; max-width: 440px; box-sh
 .buoc { list-style: none; margin: 20px 0 0; padding: 0; } .buoc li { display: flex; gap: 16px; padding: 14px 0; } .buoc li > i, .buoc li > svg { width: 28px; height: 28px; flex: none; border: 2px solid #85888f; border-radius: 50%; } .buoc .roi svg { background: var(--ink); color: #fff; border-color: var(--ink); padding: 3px; } .buoc .dang i { border: 8px solid var(--ink); background: var(--mau); } .buoc b, .buoc span { display: block; } .buoc span { color: var(--mut); font-size: 16px; }
 @media (max-width: 860px) { .vao { min-height: 0; } .vao-form, .vao-hinh { padding: 40px var(--le); } } @media (prefers-reduced-motion: reduce) { .nut-gg { transition: none; } }
 main:focus-visible { outline: 0; }
+/* Chuyển động */
+header#dau { position: sticky; top: 0; z-index: 10; background: #fff; view-transition-name: dau; }
+#dau nav a { position: relative; } #dau nav a[aria-current] { border-color: transparent; } #dau nav a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--ink); view-transition-name: gach; }
+@media (min-width: 861px) { .muc-luc a[aria-current] { view-transition-name: muc; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root { --em: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--em); }
+  ::view-transition-old(root) { animation: ra-trai .16s ease-in both; } ::view-transition-new(root) { animation: vao-phai .38s var(--em) both; }
+  [data-huong=lui]::view-transition-old(root) { animation-name: ra-phai; } [data-huong=lui]::view-transition-new(root) { animation-name: vao-trai; }
+  [data-huong=nhe]::view-transition-old(root) { animation: mo .14s both; } [data-huong=nhe]::view-transition-new(root) { animation: hien .26s both; }
+  @keyframes ra-trai { to { opacity: 0; transform: translateX(-32px); } } @keyframes vao-phai { from { opacity: 0; transform: translateX(56px); } }
+  @keyframes ra-phai { to { opacity: 0; transform: translateX(32px); } } @keyframes vao-trai { from { opacity: 0; transform: translateX(-56px); } }
+  @keyframes mo { to { opacity: 0; } } @keyframes hien { from { opacity: 0; } }
+  @keyframes len { from { opacity: 0; transform: translateY(22px); } } @keyframes moc { from { transform: scaleX(0); } } @keyframes bat { 50% { transform: scale(1.25); } }
+
+  .an { opacity: 0; translate: 0 36px; } .an.ra { opacity: 1; translate: 0 0; transition: opacity .55s var(--tre, 0ms), translate .7s var(--em) var(--tre, 0ms); }
+  .moi .bang.v h1, .moi .vao-form h1 { animation: len .55s var(--em) both; } .moi .bang.v .phu, .moi .vao .phu { animation: len .55s .08s var(--em) both; } .moi .bang.v .hang, .moi .nut-gg { animation: len .55s .16s var(--em) both; }
+  .moi .tu-bai { animation: len .6s .1s var(--em) both; } .moi .tu-bai li, .moi .buoc li { animation: len .5s var(--em) both; animation-delay: calc(.2s + var(--n, 0) * .07s); }
+  :is(.tu-bai, .buoc) li:nth-child(2) { --n: 1; } :is(.tu-bai, .buoc) li:nth-child(3) { --n: 2; } .tu-bai li:nth-child(4) { --n: 3; } .tu-bai li:nth-child(5) { --n: 4; }
+  .td-thanh i { transform-origin: left; animation: moc .9s .15s var(--em) both; }
+
+  .v .anh-tool { translate: calc(var(--x, 0) * -7px) calc(var(--y, 0) * -7px); box-shadow: calc(14px + var(--x, 0) * 9px) calc(14px + var(--y, 0) * 9px) 0 #17181b22; transition: translate .35s ease-out, box-shadow .35s ease-out; }
+  .tool .anh-tool { transition: scale .5s var(--em); } .tool:hover .anh-tool { scale: 1.025; }
+  .nut { transition: background .18s, border-color .18s, translate .18s var(--em), box-shadow .18s; } .nut:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 4px 0 #17181b2e; } .nut:not(:disabled):active { translate: 0 1px; box-shadow: none; transition-duration: .05s; }
+  .nut svg, .tiep svg, .ke svg, .ds-bai svg { transition: translate .25s var(--em); } .nut:hover svg { translate: 0 2px; } #mo-menu:hover svg { translate: 0 0; } .tiep:hover svg, .ke:hover svg, .ds-bai a:hover > svg:last-child { translate: 6px 0; }
+  .ds-bai a { background: linear-gradient(var(--mau), var(--mau)) left bottom / 0 3px no-repeat; transition: background-size .35s var(--em); } .ds-bai a:hover { background-size: 100% 3px; } .ds-bai a:hover span:nth-child(2) { text-decoration: none; }
+  #dau nav a::before { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--mau); scale: 0 1; transition: scale .28s var(--em); } #dau nav a:hover { border-color: transparent; } #dau nav a:not([aria-current]):hover::before { scale: 1 1; }
+  .muc-luc a:not([aria-current]) { transition: background .18s, padding .25s var(--em); } .muc-luc a:not([aria-current]):hover { padding-left: 18px; }
+  .tich { transition: background .2s; } .tich:hover { background: var(--nen); } .tich input:checked { animation: bat .3s var(--em); }
+  input, textarea, select { transition: border-color .15s, box-shadow .15s; } input:not([type=checkbox]):hover, textarea:hover, select:hover { border-color: var(--ink); }
+  #tb p { animation: len .35s var(--em); } #ket-qua:not([hidden]) { animation: hien .2s; } #dau nav.mo { animation: len .28s var(--em); }
+  dialog[open] { animation: len .28s var(--em); } dialog[open]::backdrop { animation: hien .2s; }
+}
 @media (max-width: 480px) { #mo-menu span { display: none; } #dau .ten { font-size: 16px; line-height: 1.2; flex: 1 1 0; } header#dau { column-gap: 8px; } #dau .nut { padding: 4px 9px; } #tb { bottom: auto; top: 68px; } }
 @media (max-width: 860px) { #mo-menu { display: inline-flex; } #dau nav { display: none; width: 100%; flex-direction: column; order: 9; padding-bottom: 8px; } #dau nav.mo { display: flex; } #dau nav a { border-bottom: 1px solid var(--line); padding: 0; min-height: 48px; } #dau nav a[aria-current] { border-color: var(--ink); } .bang { padding-block: 40px; } .doc .muc-luc > a { display: none; } .doc .muc-luc details { display: block; } .muc-luc summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; cursor: pointer; border: 1px solid #85888f; border-radius: 8px; padding: 0 14px; } .qt > nav { display: flex; overflow-x: auto; gap: 4px; flex-basis: 100%; } .qt > nav a { flex: none; } h2 { font-size: 26px; } }

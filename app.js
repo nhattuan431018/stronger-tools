@@ -1,6 +1,7 @@
 import { md, esc, khungVideo, youtube, anhOk } from './md.js';
 import { kho, moKho, Cam } from './kho.js';
 import { quantri, suKienQt } from './quantri.js';
+import { chuyen, hienDan, phao } from './dong.js';
 
 export const $ = (s, g = document) => g.querySelector(s);
 const IC = { tai: 'M12 4v11m0 0l-5-5m5 5l5-5M4 20h16', phai: 'M5 12h14m0 0l-6-6m6 6l-6 6', khoa: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', ok: 'M5 13l5 5L20 7', menu: 'M4 7h16M4 12h16M4 17h16' };
@@ -42,7 +43,8 @@ export function doMau() {
   const m = /^#[0-9a-f]{6}$/i.test(S.site.mau) ? S.site.mau : '#f7c948', [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(m.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
   document.documentElement.style.setProperty('--mau', m); document.documentElement.style.setProperty('--tren', .2126 * r + .7152 * g + .0722 * b > .2 ? '#17181b' : '#ffffff');
 }
-const anhTool = (t) => anhOk(t.anh || '') ? (t.anh.startsWith('anh:') ? `<img class="anh-tool" data-anh="${esc(t.anh.slice(4))}" alt="Hình ${esc(t.ten)}">` : `<img class="anh-tool" src="${esc(t.anh)}" alt="Hình ${esc(t.ten)}">`) : '';
+const anhTool = (t) => anhOk(t.anh || '') ? (t.anh.startsWith('anh:') ? `<img class="anh-tool"${tenBay(t)} data-anh="${esc(t.anh.slice(4))}" alt="Hình ${esc(t.ten)}">` : `<img class="anh-tool"${tenBay(t)} src="${esc(t.anh)}" alt="Hình ${esc(t.ten)}">`) : '';
+const tenBay = (t) => /^[\w-]+$/.test(t.id || '') ? ` style="view-transition-name:t-${t.id}"` : '';
 const nutTai = (t, chu) => { const b = ban(t), l = linkTai(t); return l ? `<a class="nut" href="${esc(l)}">${ic('tai')}${chu || 'Tải' + (b && b.co ? ', ' + dung(b.co) : '')}</a>` : ''; };
 const tool = (t) => `<article class="tool hai"><div><div class="hang"><h3 style="font-size:26px;font-weight:800">${esc(t.ten)}</h3>${ban(t) ? `<span class="the">Bản ${esc(ban(t).ban)}</span>` : ''}</div><p class="mut">${esc(t.mo)}</p><div class="hang" style="gap:8px 20px">${nutTai(t)}${lk('Xem chi tiết', '#/cong-cu/' + t.id)}</div></div><div>${anhTool(t)}</div></article>`;
 const xongBai = (id) => { const t = S.td[id]; return !!t && t.length > 0 && t.every(Boolean); };
@@ -104,12 +106,17 @@ const TRANG = {
   'quan-tri': (a, b) => laSoan() ? quantri(a, b) : ['', trong(S.toi ? 'Tài khoản này không có quyền quản trị' : 'Đăng nhập để vào quản trị', '<a class="nut" href="#/tai-khoan">Tài khoản</a>')]
 };
 
-let luot = 0, truoc = '';
+let luot = 0, truoc = '', htmlCu = '', daVe = false;
 export async function ve(giu) {
   const n = ++luot, p = (location.hash.startsWith('#/') ? location.hash.slice(2) : '').split('/').map(decodeURIComponent), f = Object.hasOwn(TRANG, p[0]) ? TRANG[p[0]] : null;
   let r; try { r = f ? await f(p[1], p[2]) : ['', trong('Không tìm thấy trang')]; } catch (e) { console.error(e); r = ['', trong('Không mở được trang này', `<p class="loi">${esc(e.message)}</p>`)]; }
-  if (n !== luot) return; S.sua = false; dau(p[0] === 'trang' ? 'trang/' + p[1] : p[0]); $('#noi-dung').innerHTML = r[1]; document.title = (r[0] ? r[0] + ' | ' : '') + S.site.ten; napAnh($('#noi-dung'));
-  if (!giu && truoc !== location.hash) { scrollTo(0, 0); if (truoc) $('#noi-dung').focus({ preventScroll: true }); } truoc = location.hash;
+  const m = $('#noi-dung'), thay = () => {
+    if (n !== luot) return; S.sua = false; dau(p[0] === 'trang' ? 'trang/' + p[1] : p[0]); document.title = (r[0] ? r[0] + ' | ' : '') + S.site.ten;
+    if (giu && r[1] === htmlCu) return; // chữ không đổi thì không vẽ lại, hiệu ứng đang chạy không bị cắt
+    htmlCu = r[1]; m.classList.toggle('moi', !giu); m.innerHTML = r[1]; napAnh(m);
+    if (!giu && truoc !== location.hash) { scrollTo(0, 0); if (truoc) m.focus({ preventScroll: true }); } truoc = location.hash; hienDan(m);
+  };
+  if (n !== luot) return; if (giu || !daVe) { daVe = true; thay(); } else await chuyen(truoc, location.hash, thay);
 }
 export function napAnh(g) { g.querySelectorAll('img[data-anh]').forEach(async (i) => { try { const d = await kho.doc('anh/' + i.dataset.anh); if (d && /^data:image\/(webp|png|jpeg);base64,/.test(d.d)) i.src = d.d; else throw 0; } catch (e) { i.replaceWith(Object.assign(document.createElement('p'), { className: 'mut', textContent: 'Không mở được ảnh: ' + i.alt })); } }); }
 
@@ -130,7 +137,7 @@ document.addEventListener('change', async (e) => {
   if (e.target.id === 'chon-tool') { location.hash = '#/huong-dan/' + e.target.value; return; }
   const k = e.target.closest('[data-kiem]'); if (!k) return;
   S.td[k.dataset.kiem] = [...k.querySelectorAll('input')].map((x) => x.checked);
-  try { if (laTv()) await kho.luu('tiendo/' + S.toi.uid, { ten: S.toi.ten, bai: S.td, luc: new Date().toISOString() }); else localStorage.setItem('tich', JSON.stringify(S.td)); if (xongBai(k.dataset.kiem)) bao('Xong bài này.'); } catch (x) { bao('Chưa lưu được dấu tích: ' + x.message, 1); }
+  try { if (laTv()) await kho.luu('tiendo/' + S.toi.uid, { ten: S.toi.ten, bai: S.td, luc: new Date().toISOString() }); else localStorage.setItem('tich', JSON.stringify(S.td)); if (e.target.checked && xongBai(k.dataset.kiem)) { bao('Xong bài này.'); phao(e.target); } } catch (x) { bao('Chưa lưu được dấu tích: ' + x.message, 1); }
 });
 let quayLai = false;
 addEventListener('hashchange', async () => { if (!location.hash.startsWith('#/') && location.hash) return; if (quayLai) { quayLai = false; return; } if (S.sua && location.hash !== truoc) { const moi1 = location.hash; quayLai = true; history.replaceState(null, '', truoc); quayLai = false; if (!await hoi('Phần đang sửa chưa lưu. Bỏ các thay đổi?')) return; S.sua = false; location.hash = moi1; return; } ve(); });
@@ -142,7 +149,7 @@ async function napKho() { // nội dung sửa trên web thay cho bản gốc đi
 }
 (async () => {
   const [site, hd, bai] = await Promise.all(['site', 'huongdan', 'bai'].map((f) => fetch(`dulieu/${f}.json`, { cache: 'no-cache' }).then((r) => r.json())));
-  S.site = site; S.baiGoc = bai; S.hd = Object.fromEntries(Object.entries(hd).map(([k, muc]) => [k, { v: 0, muc }])); S.hdGoc = hd; doMau(); if (!kho.co) await napTd();
+  S.site = site; S.baiGoc = bai; S.hd = Object.fromEntries(Object.entries(hd).map(([k, muc]) => [k, { v: 0, muc }])); S.hdGoc = hd; S.site.tools.forEach((t) => { try { S.ban[t.id] = JSON.parse(localStorage.getItem('ban:' + t.kho)).ds; } catch (e) { /* chưa có */ } }); doMau(); if (!kho.co) await napTd();
   let xong = false; const lan1 = () => { if (!xong) { xong = true; ve(); } };
   if (kho.co) { setTimeout(lan1, 2500); moKho(async (u) => { S.toi = u; await napTd(); try { if (!S.daNap) { S.daNap = true; await napKho(); doMau(); } } catch (e) { console.warn('Không đọc được kho', e); } if (xong) { if (!S.sua) ve(true); } else lan1(); }).catch((e) => { console.warn(e); bao('Chưa nối được phần đăng nhập.', 1); lan1(); }); } else lan1();
   await Promise.all(S.site.tools.map(async (t) => { S.ban[t.id] = await layBan(t); })); if (!S.sua && ['', 'cong-cu', 'moi'].includes(location.hash.slice(2).split('/')[0])) { xong = true; ve(true); }
