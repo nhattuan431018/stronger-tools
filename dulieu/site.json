@@ -40,15 +40,16 @@
    "anh": "anh/gif.webp",
    "nang": "- **Tìm GIF và sticker** Tìm trên GIPHY ngay trong Premiere.\n- **Bấm để thêm** Đặt tại playhead, vào track trống nên không đè clip đang có.\n- **Kéo thả** Thả vào đúng chỗ mình muốn trên timeline.\n- **Chỉnh sẵn** Chọn cỡ trên khung hình và số lần lặp.",
    "moi": "1. Tải file zip rồi giải nén.\n2. Chạy **2. Cài đặt GIPHY Search**, bấm OK.\n3. Lưu project, tắt hẳn Premiere rồi mở lại. Vào Window > Extensions > GIPHY Search.",
-   "cu": "- Tải zip bản mới, chạy lại bộ cài và chọn **Yes**.",
+   "cu": "- Từ bản 1.1.0: bấm **Cập nhật** trong thông báo ở đầu bảng.\n- Bản 1.0.0: tải zip bản mới, chạy lại bộ cài và chọn **Yes** một lần.",
    "du": [
     {
-     "ban": "1.0.0",
+     "ban": "1.1.0",
      "ngay": "2026-12-26",
-     "co": 54244,
+     "co": 53984,
      "moi": [
-      "Bản đầu tiên.",
-      "Tìm GIF, sticker rồi bấm hoặc kéo vào timeline."
+      "Giao diện mới, gọn và dễ nhìn hơn.",
+      "Kéo thả nhận đúng số lần lặp.",
+      "Tự báo khi có bản mới, bấm Cập nhật là xong."
      ]
     }
    ]

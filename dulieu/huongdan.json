@@ -65,7 +65,7 @@
   {
    "id": "gioi-thieu",
    "ten": "Giới thiệu",
-   "than": "Tìm GIF và sticker trên GIPHY ngay trong Premiere Pro, bấm hoặc kéo là vào timeline. Đây là extension riêng, không cần cài app nào khác.\n\n![Bảng GIPHY Search với ô tìm, ba tùy chọn và lưới GIF](anh/gif.webp)"
+   "than": "Tìm GIF và sticker trên GIPHY ngay trong Premiere Pro, bấm hoặc kéo là vào timeline. Đây là extension riêng, không cần cài app nào khác.\n\n![Bảng GIPHY Search với ô tìm, lưới GIF, nút chỉnh cỡ và số lần lặp](anh/gif.webp)"
   },
   {
    "id": "cai-dat",
@@ -75,22 +75,22 @@
   {
    "id": "lay-api-key-chi-lam-mot-lan",
    "ten": "Lấy API key, chỉ làm một lần",
-   "than": "1. Trong bảng, bấm **Lấy key**. Trình duyệt mở trang GIPHY Developers.\n2. Đăng ký hoặc đăng nhập tài khoản GIPHY, tạo một key mới, chọn loại **API** (không phải SDK).\n3. Copy key, dán vào ô **API key** trong bảng rồi bấm **Lưu**.\n\nMỗi người nên dùng key của mình. Dùng chung thì nhanh hết lượt tìm. Muốn đổi key thì bấm nút **Key**."
+   "than": "1. Mở bảng lần đầu, bấm **Mở trang lấy key**. Trình duyệt mở trang GIPHY Developers.\n2. Đăng ký hoặc đăng nhập tài khoản GIPHY, tạo một key mới, chọn loại **API** (không phải SDK).\n3. Copy key, dán vào ô trong bảng rồi bấm **Lưu và bắt đầu**.\n\nMỗi người nên dùng key của mình. Dùng chung thì nhanh hết lượt tìm. Muốn đổi key thì bấm biểu tượng thanh trượt ở góc phải, ngang hàng với GIF và Sticker."
   },
   {
    "id": "cach-dung",
    "ten": "Cách dùng",
-   "than": "| Muốn | Làm |\n|---|---|\n| Tìm GIF | Gõ từ khóa, nên gõ tiếng Anh, rồi Enter. Để trống thì hiện GIF đang nổi. |\n| Thêm tại playhead | Bấm vào GIF. Nó được đặt lên track trống phía trên, không đè clip đang có. |\n| Thả đúng chỗ mình muốn | Rê chuột lên GIF, chờ hiện viền xanh rồi kéo vào timeline. |\n| Chỉ đưa vào project | Rê chuột lên GIF, bấm **Bin** ở góc. File nằm trong bin **GIPHY**. |\n| Ảnh nền trong | Đổi ô đầu tiên sang **Sticker**. |\n| Chỉnh cỡ | Chọn vừa khung, nửa khung, nhỏ 30% hoặc cỡ gốc trước khi thêm. |\n| Lặp nhiều lần | Chọn x1 tới x5. Chỉ có tác dụng khi bấm, không có tác dụng khi kéo. |\n\nFile tải về nằm trong thư mục **GIPHY** cạnh file project. Project chưa lưu thì nằm trong **Documents\\GIPHY**. Chuyển project sang máy khác nhớ chép cả thư mục này."
+   "than": "| Muốn | Làm |\n|---|---|\n| Tìm GIF | Gõ từ khóa, nên gõ tiếng Anh, rồi Enter. Để trống thì hiện GIF đang nổi. |\n| Thêm tại playhead | Bấm vào GIF. Nó được đặt lên track trống phía trên, không đè clip đang có. |\n| Thả đúng chỗ mình muốn | Rê chuột lên GIF, chờ hiện viền xanh lá rồi kéo vào timeline. Thả trúng clip có sẵn thì Premiere ghi đè như kéo file bình thường. |\n| Ảnh nền trong | Bấm **Sticker** cạnh chữ GIF. |\n| Chỉnh cỡ | Chọn **Vừa khung**, **1/2**, **30%** hoặc **Gốc** ở dưới đáy trước khi thêm. |\n| Lặp nhiều lần | Bấm − và + ở dưới đáy, từ 1 tới 5 lần. Dùng được cả khi bấm lẫn khi kéo. Khi kéo, gặp clip phía sau thì dừng lặp để không đè. |\n\nFile tải về nằm trong thư mục **GIPHY** cạnh file project. Project chưa lưu thì nằm trong **Documents\\GIPHY**. Chuyển project sang máy khác nhớ chép cả thư mục này."
   },
   {
    "id": "loi-hay-gap",
    "ten": "Lỗi hay gặp",
-   "than": "| Hiện tượng | Cách xử lý |\n|---|---|\n| Không thấy GIPHY Search trong menu | Tắt hẳn Premiere rồi mở lại. Vẫn không thấy thì chạy lại bộ cài, chọn **Yes**. |\n| API key không đúng hoặc đã hết lượt | Dán lại key, hoặc tạo key mới. |\n| Hết lượt tìm của key | Đợi một lúc rồi tìm lại. |\n| Đang tải, chờ hiện viền xanh rồi kéo lại | GIF chưa tải xong. Giữ chuột trên GIF tới khi có viền xanh. |\n| Đã import nhưng chưa mở sequence nào | Mở sequence cần dùng rồi bấm lại. |"
+   "than": "| Hiện tượng | Cách xử lý |\n|---|---|\n| Không thấy GIPHY Search trong menu | Tắt hẳn Premiere rồi mở lại. Vẫn không thấy thì chạy lại bộ cài, chọn **Yes**. |\n| API key không đúng | Dán lại key, hoặc tạo key mới. |\n| Hết lượt tìm của key | Đợi một lúc rồi tìm lại. |\n| Đang tải, chờ hiện viền xanh lá rồi kéo lại | GIF chưa tải xong. Giữ chuột trên GIF tới khi có viền xanh lá. |\n| Đã import nhưng chưa mở sequence nào | Mở sequence cần dùng rồi bấm lại. |"
   },
   {
    "id": "cap-nhat-va-go",
    "ten": "Cập nhật và gỡ",
-   "than": "Có bản mới thì tải zip về, chạy lại bộ cài và chọn **Yes**. Muốn gỡ thì chạy bộ cài, chọn **No**. GIF đã tải vẫn được giữ lại.\n\nGIF do GIPHY cung cấp và thuộc về người tạo ra nó. Kiểm tra quyền sử dụng trước khi đưa vào video kiếm tiền."
+   "than": "Từ bản 1.1.0, có bản mới thì bảng tự hiện thông báo, bấm **Cập nhật** là xong. Đang dùng bản 1.0.0 thì tải zip về, chạy lại bộ cài và chọn **Yes** một lần. Muốn gỡ thì chạy bộ cài, chọn **No**. GIF đã tải vẫn được giữ lại.\n\nGIF do GIPHY cung cấp và thuộc về người tạo ra nó. Kiểm tra quyền sử dụng trước khi đưa vào video kiếm tiền."
   }
  ]
 }
