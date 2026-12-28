@@ -20,6 +20,17 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.13",
+     "ngay": "2026-12-28",
+     "co": 140851940,
+     "moi": [
+      "Phụ đề ít sót câu hơn, vì có thêm bước nghe lại và đối chiếu với phụ đề YouTube của video nguồn.",
+      "Đầu câu khớp với tiếng hơn, bớt câu nháy qua quá nhanh.",
+      "Có thêm file nghe lại, ghi phút giây những chỗ máy chưa chắc.",
+      "Làm phụ đề lâu hơn bản trước, video 98 phút mất khoảng 12 phút."
+     ]
+    },
+    {
      "ban": "1.0.12",
      "ngay": "2026-12-26",
      "co": 198552136,

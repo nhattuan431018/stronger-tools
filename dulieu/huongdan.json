@@ -43,7 +43,7 @@
   {
    "id": "sub",
    "ten": "Làm phụ đề",
-   "than": "1. Kéo file đã render vào, hoặc bấm **Chọn file**. Thêm nhiều file cùng lúc được.\n2. Đang mở Premiere thì chọn **Nhẹ máy**, không thì chọn **Nhanh**.\n3. Bấm **Bắt đầu làm**. File `.srt` nằm ở thư mục ghi trong ô Lưu vào.\n4. Cứ làm việc khác. Xong thì góc màn hình hiện thông báo: bấm vào để mở app, hoặc bấm **Mở thư mục** để lấy file.\n\n![Màn làm phụ đề với một file đang chờ](anh/se-sub.webp)\n\nMáy có card NVIDIA thì chạy nhanh. Không có thì vẫn làm được nhưng chậm hơn nhiều. Làm xong nên xem lại tên người và chỗ nói lầm bầm."
+   "than": "1. Kéo file đã render vào, hoặc bấm **Chọn file**. Thêm nhiều file cùng lúc được.\n2. Đang mở Premiere thì chọn **Nhẹ máy**, không thì chọn **Nhanh**.\n3. Bấm **Bắt đầu làm**. File `.srt` nằm ở thư mục ghi trong ô Lưu vào.\n4. Cứ làm việc khác. Xong thì góc màn hình hiện thông báo: bấm vào để mở app, hoặc bấm **Mở thư mục** để lấy file.\n\n![Màn làm phụ đề với một file đang chờ](anh/se-sub.webp)\n\nMáy có card NVIDIA thì chạy nhanh. Không có thì vẫn làm được nhưng chậm hơn nhiều. Video hơn một tiếng rưỡi mất khoảng 10 đến 12 phút với card NVIDIA RTX 3060.\n\n### Đối chiếu với phụ đề YouTube\n\nMở dự án của ngày là app tự lấy phụ đề YouTube của các video nguồn trong doc và lưu trên máy. Lúc làm phụ đề, app dùng nó để tìm câu bị sót. Vì vậy nên mở đúng dự án của ngày trước khi làm phụ đề. Không có dự án nào thì vẫn làm được, chỉ là không có phần đối chiếu.\n\n### File nghe lại\n\nCó chỗ máy chưa chắc thì cạnh file `.srt` có thêm file `nghe lại.txt`, ghi phút giây từng chỗ. Mở ra, nghe lại đúng những chỗ đó rồi sửa. Cũng nên xem lại tên người và chỗ nói lầm bầm."
   },
   {
    "id": "loi",
