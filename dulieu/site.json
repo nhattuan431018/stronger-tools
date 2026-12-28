@@ -64,6 +64,32 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nut-chuot",
+   "them": true,
+   "ten": "Nút chuột",
+   "mo": "Extension Premiere. Đổi hai nút bên hông chuột thành phím tắt.",
+   "can": "Cần Windows, Premiere Pro 2020 trở lên và chuột có nút bên hông.",
+   "kho": "nhattuan431018/nut-chuot-premiere",
+   "file": "NutChuot.zip",
+   "anh": "anh/nut.webp",
+   "nang": "- **Hai nút, hai phím** Bấm một cái là thấy cả timeline, Overwrite, Undo hay cắt clip.\n- **Tự chọn phím** Đổi ngay trong bảng ở Premiere, chọn xong là ăn.\n- **Chỉ trong Premiere** Sang trình duyệt hay app khác, nút vẫn như cũ.\n- **Tự chạy** Mở Premiere là có, đóng Premiere là tắt.",
+   "moi": "1. Tải file zip rồi giải nén.\n2. Chạy **2. Cài đặt Nút chuột**, bấm OK. Windows cảnh báo thì bấm More info, Run anyway.\n3. Lưu project, tắt hẳn Premiere rồi mở lại. Đổi phím ở Window > Extensions > Nút chuột.",
+   "cu": "- Tải zip bản mới, chạy lại bộ cài và chọn **Yes**. Phím đã chọn vẫn giữ nguyên.",
+   "du": [
+    {
+     "ban": "1.0.1",
+     "ngay": "2026-12-28",
+     "co": 49026,
+     "moi": [
+      "Đổi hai nút hông chuột thành phím tắt, chỉ khi đang ở Premiere.",
+      "Có bảng chọn phím ngay trong Premiere.",
+      "Tự chạy khi mở Premiere, tự tắt khi đóng.",
+      "Sửa lỗi đang dùng thì nút tự dưng không ăn."
+     ]
+    }
+   ]
   }
  ],
  "vaitro": [

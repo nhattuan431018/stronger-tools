@@ -92,5 +92,32 @@
    "ten": "Cập nhật và gỡ",
    "than": "Từ bản 1.1.0, có bản mới thì bảng tự hiện thông báo, bấm **Cập nhật** là xong. Đang dùng bản 1.0.0 thì tải zip về, chạy lại bộ cài và chọn **Yes** một lần. Muốn gỡ thì chạy bộ cài, chọn **No**. GIF đã tải vẫn được giữ lại.\n\nGIF do GIPHY cung cấp và thuộc về người tạo ra nó. Kiểm tra quyền sử dụng trước khi đưa vào video kiếm tiền."
   }
+ ],
+ "nut-chuot": [
+  {
+   "id": "gioi-thieu",
+   "ten": "Giới thiệu",
+   "than": "Biến hai nút bên hông chuột thành phím tắt trong Premiere Pro, ví dụ bấm một cái là thấy cả timeline. Chỉ đổi khi đang ở cửa sổ Premiere, sang trình duyệt hay app khác thì nút vẫn như cũ. Đây là extension riêng, không cần cài app nào khác.\n\n![Bảng Nút chuột với hai ô chọn phím cho nút hông 1 và nút hông 2](anh/nut.webp)"
+  },
+  {
+   "id": "cai-dat",
+   "ten": "Cài đặt",
+   "than": "Cần Windows, Premiere Pro 2020 trở lên và chuột có nút bên hông.\n\n1. Giải nén file zip, chạy **2. Cài đặt Nút chuột.exe** rồi bấm **OK**. Windows hiện bảng cảnh báo thì bấm **More info**, rồi **Run anyway**.\n2. Lưu project, tắt hẳn Premiere rồi mở lại.\n\nTừ đó mở Premiere là hai nút tự chạy, tắt Premiere thì phần này tự tắt theo.\n\nExtension chưa mua chữ ký của Adobe, nên bộ cài bật chế độ cho phép Premiere chạy extension chưa ký (PlayerDebugMode) cho tài khoản Windows đang dùng."
+  },
+  {
+   "id": "doi-phim",
+   "ten": "Đổi phím",
+   "than": "Lúc mới cài, nút hông 1 là phím `\\` (thấy vừa cả timeline), nút hông 2 là phím `.` (Overwrite).\n\n1. Trong Premiere, mở **Window > Extensions > Nút chuột**.\n2. Chọn việc cho từng nút. Muốn phím không có trong danh sách thì chọn **Phím khác…** rồi bấm phím đó.\n3. Bấm thử nút trên chuột, dòng của nút đó sáng lên là đúng.\n\nChọn xong là ăn ngay, đóng bảng đi vẫn chạy. Tên việc trong danh sách theo bộ phím tắt mặc định của Premiere. Ai đã đổi phím tắt trong Premiere thì chọn theo phím."
+  },
+  {
+   "id": "loi-hay-gap",
+   "ten": "Lỗi hay gặp",
+   "than": "| Hiện tượng | Cách xử lý |\n|---|---|\n| Bấm nút không ăn | Mở bảng Nút chuột, xem ô **Đổi nút hông chuột thành phím** đã đánh dấu chưa. Rồi bấm chuột vào timeline và thử lại. |\n| Đang dùng AutoHotkey hoặc phần mềm của hãng chuột | Tắt phần đổi nút hông ở bên đó, để hai bên không giành nhau. |\n| Báo chưa bật được phần bắt nút chuột | Chạy lại bộ cài, chọn **Yes**. Phần mềm diệt virus chặn thì cho phép `NutChuot.exe`. |\n| Không thấy Nút chuột trong menu | Tắt hẳn Premiere rồi mở lại. |"
+  },
+  {
+   "id": "cap-nhat-va-go",
+   "ten": "Cập nhật và gỡ",
+   "than": "Extension này chưa tự báo bản mới. Có bản mới thì tải zip về, chạy bộ cài và chọn **Yes**, phím đã chọn vẫn giữ nguyên. Muốn gỡ thì chạy bộ cài, chọn **No**."
+  }
  ]
 }
