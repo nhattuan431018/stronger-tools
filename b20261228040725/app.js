@@ -206,7 +206,11 @@ addEventListener('hashchange', async () => { if (!location.hash.startsWith('#/')
 addEventListener('beforeunload', (e) => { if (S.sua) e.preventDefault(); });
 
 async function napKho() { // nội dung sửa trên web thay cho bản gốc đi kèm
-  if (!kho.doc) return; const s = await kho.doc('noidung/site'); if (s) S.site = JSON.parse(s.nd), S.site.v = s.v;
+  if (!kho.doc) return; const s = await kho.doc('noidung/site'); if (s) {
+    S.site = JSON.parse(s.nd); S.site.v = s.v;
+    // công cụ mới đi kèm web mà danh sách đã sửa trong Quản trị chưa có thì thêm vào cuối; đã xóa trong Quản trị thì thôi
+    const bo = S.site.boTool || []; (S.toolGoc || []).forEach((t) => { if (t.them && !bo.includes(t.id) && !S.site.tools.some((x) => x.id === t.id || x.kho === t.kho)) S.site.tools.push(structuredClone(t)); });
+  }
   await Promise.all(S.site.tools.map(async (t) => { const d = await kho.doc('noidung/hd-' + t.id); if (d) S.hd[t.id] = { v: d.v, muc: JSON.parse(d.nd) }; }));
 }
 (async () => {

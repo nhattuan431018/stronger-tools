@@ -20,6 +20,14 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.14",
+     "ngay": "2026-12-28",
+     "co": 140857235,
+     "moi": [
+      "Đang làm phụ đề mà máy lag thì bấm Tạm ngưng, lúc nào rảnh bấm Làm tiếp, không phải làm lại từ đầu."
+     ]
+    },
+    {
      "ban": "1.0.13",
      "ngay": "2026-12-28",
      "co": 140851940,
