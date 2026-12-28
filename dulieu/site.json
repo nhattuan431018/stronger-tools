@@ -20,6 +20,16 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.15",
+     "ngay": "2026-12-28",
+     "co": 140861810,
+     "moi": [
+      "Đọc được comment khi ô trong doc ghi thêm chữ, ví dụ “CMT khán giả + Cảm nhận cá nhân”.",
+      "Bảng cắt trong Premiere: sửa hoặc bỏ hết dòng đỏ là nút Dựng lên timeline sáng lại.",
+      "Câu tiếng Anh có ghi chú tiếng Việt trong ngoặc không còn bị bỏ mất."
+     ]
+    },
+    {
      "ban": "1.0.14",
      "ngay": "2026-12-28",
      "co": 140857235,

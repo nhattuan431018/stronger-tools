@@ -168,7 +168,7 @@ export async function suKienQt(b) {
     else if (a === 'xoa-muc') { await dongY('Xóa mục này? Không lấy lại được.'); await luuHd(G.tool, (m) => { m.splice(m.findIndex((x) => x.id === G.id), 1); }); S.sua = false; location.hash = '#/quan-tri/huong-dan/' + G.tool; return; }
     else if (a === 'xoa') {
       if (d.k === 'vaitro' && S.site.vaitro.find((v) => v.id === d.id).bai.length) throw new Error('Vai trò này còn bài. Xóa hết bài trước đã.');
-      await dongY('Xóa hẳn? Không lấy lại được.'); await luuSite((m) => { if (d.k === 'dao-tao') m.vaitro.forEach((v) => { v.bai = v.bai.filter((x) => x.id !== d.id); }); else { m[d.k] = m[d.k].filter((x) => x.id !== d.id); if (m.menu) m.menu = m.menu.filter((x) => x.den !== { trang: 'trang/', tools: 'cong-cu/' }[d.k] + d.id); } });
+      await dongY('Xóa hẳn? Không lấy lại được.'); await luuSite((m) => { if (d.k === 'dao-tao') m.vaitro.forEach((v) => { v.bai = v.bai.filter((x) => x.id !== d.id); }); else { if (d.k === 'tools') m.boTool = [...new Set([...(m.boTool || []), d.id])]; m[d.k] = m[d.k].filter((x) => x.id !== d.id); if (m.menu) m.menu = m.menu.filter((x) => x.den !== { trang: 'trang/', tools: 'cong-cu/' }[d.k] + d.id); } });
       if (d.k === 'dao-tao') await kho.xoa('bai/' + d.id); if (d.k === 'trang') await kho.xoa('bai/trang-' + d.id); S.sua = false; if (d.k !== 'vaitro') { location.hash = '#/quan-tri/' + (d.k === 'tools' ? 'cong-cu' : d.k); return; }
     } else if (a === 'xoa-nguoi') { await dongY('Xóa người này khỏi danh sách? Họ đăng nhập lại thì phải chờ duyệt.'); await kho.xoa('nguoi/' + d.id); }
     ve(true);
