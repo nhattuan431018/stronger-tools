@@ -20,6 +20,16 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.16",
+     "ngay": "2026-12-31",
+     "co": 140863691,
+     "moi": [
+      "Phụ đề dùng dấu nháy cong (That’s, don’t), đổi preset trong Premiere vẫn đúng dấu.",
+      "Chữ I đứng riêng trong phụ đề luôn viết hoa: I, I’m, I’ll.",
+      "Các từ ma’am, y’all, o’clock không còn bị tách đôi."
+     ]
+    },
+    {
      "ban": "1.0.15",
      "ngay": "2026-12-28",
      "co": 140861810,
