@@ -20,6 +20,16 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.17",
+     "ngay": "2026-12-31",
+     "co": 140866670,
+     "moi": [
+      "YouTube chỉ đưa bản 360 hoặc 480 thì app tự tìm cách khác để lấy bản nét hơn.",
+      "Video dọc (Shorts, TikTok) tải đúng 1080, trước đây chỉ ra 480.",
+      "Tải xong có ghi độ phân giải, bản thấp thì có cảnh báo."
+     ]
+    },
+    {
      "ban": "1.0.16",
      "ngay": "2026-12-31",
      "co": 140863691,
