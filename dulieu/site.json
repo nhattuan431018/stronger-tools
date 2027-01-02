@@ -20,6 +20,14 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.19",
+     "ngay": "2027-01-02",
+     "co": 141004289,
+     "moi": [
+      "Sửa lỗi có lúc đóng app xong bấm mở lại không lên."
+     ]
+    },
+    {
      "ban": "1.0.18",
      "ngay": "2027-01-02",
      "co": 141001193,
