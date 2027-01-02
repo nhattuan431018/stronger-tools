@@ -21,7 +21,7 @@
  "tai-va-chup": {
   "noibo": false,
   "video": "",
-  "than": "### Các bước\n1. Đọc doc xong, app tự tải video và chụp comment.\n2. Video báo lỗi thì bấm **Thử lại**. YouTube đòi đăng nhập thì làm theo [hướng dẫn này](#/huong-dan/stronger-edit/yt).\n3. Comment không tìm thấy thì dán link comment vào ô rồi bấm **Tìm lại**. Lấy link bằng cách bấm vào giờ đăng của comment trên YouTube.\n\n> Đừng đổi tên các file video app đã đặt. Phần cắt dựa vào số trong tên để biết video nào.",
+  "than": "### Các bước\n1. Đọc doc xong, app tự tải video và chụp comment.\n2. Video báo lỗi thì bấm **Thử lại**. YouTube đòi đăng nhập thì làm theo [hướng dẫn này](#/huong-dan/stronger-edit/yt).\n3. Comment không tìm thấy thì dán link comment vào ô rồi bấm **Tìm lại**. Lấy link bằng cách bấm vào giờ đăng của comment trên YouTube.\n4. Muốn có khung quanh comment thì bấm **Đổi khung**, chọn mẫu rồi bấm **Dùng khung này**.\n5. Doc vừa sửa thì bấm **Đọc lại doc, chụp lại**.\n\n> Đừng đổi tên các file video app đã đặt. Phần cắt dựa vào số trong tên để biết video nào.",
   "kiem": [
    "Tải đủ video trong doc",
    "Chụp đủ comment, hoặc biết comment nào đã bị xóa"

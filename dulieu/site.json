@@ -20,6 +20,17 @@
    "cu": "- Từ bản 1.0.9: mở app, bấm **Cập nhật** trong thông báo.\n- Bản 1.0.8 trở xuống: đóng app, chạy file **4. Update** trong zip một lần.",
    "du": [
     {
+     "ban": "1.0.18",
+     "ngay": "2027-01-02",
+     "co": 141001193,
+     "moi": [
+      "Chọn khung quanh comment: 15 mẫu có sẵn, bảng màu kéo chọn, gõ được mã màu. Khung tự co theo comment ngắn hay dài.",
+      "Đổi khung là ảnh đang có đổi theo luôn, không phải chụp lại.",
+      "Comment nhiều dòng trong doc không còn bị chụp thành hai ảnh giống nhau.",
+      "Nút Đọc lại doc, chụp lại: doc vừa sửa thì app đọc lại nội dung mới nhất rồi chụp lại."
+     ]
+    },
+    {
      "ban": "1.0.17",
      "ngay": "2026-12-31",
      "co": 140866670,
